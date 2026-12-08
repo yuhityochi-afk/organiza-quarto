@@ -29,9 +29,9 @@ html[data-theme="steampunk"] {
   --accent: #e8b872;
   --accent-2: #cfa45e;
 
-  --font-body: Georgia, "Times New Roman", "Palatino Linotype", serif;
-  --font-ui: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
-  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: "EB Garamond", Georgia, "Times New Roman", serif;
+  --font-ui: "IBM Plex Mono", Consolas, monospace;
+  --font-display: "Cinzel", Georgia, serif;
 
   --track: #3a2d1d;
   --btn-line: rgba(232, 184, 114, .5);
@@ -91,9 +91,9 @@ html[data-theme="phoebe"] {
   --accent: #74e6d4;
   --accent-2: #a58bd6;
 
-  --font-body: "Iowan Old Style", Georgia, "Times New Roman", serif;
-  --font-ui: "Avenir Next", "Segoe UI", Avenir, sans-serif;
-  --font-display: "Iowan Old Style", Georgia, serif;
+  --font-body: "Nunito", "Segoe UI", sans-serif;
+  --font-ui: "Quicksand", "Segoe UI", sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
 
   --track: #14202a;
   --btn-line: rgba(116, 230, 212, .45);
@@ -164,9 +164,9 @@ html[data-theme="olivia"] {
   --accent: #f26fa5;
   --accent-2: #7db9ea;
 
-  --font-body: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --font-ui: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+  --font-ui: "Inter", "Segoe UI", sans-serif;
+  --font-display: "Poppins", Georgia, serif;
 
   --track: #f4d8e6;
   --btn-line: rgba(240, 79, 136, .55);
@@ -244,9 +244,9 @@ html[data-theme="edgerunners"] {
   --accent: #fcee0a;
   --accent-2: #ff1e6e;
 
-  --font-body: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --font-ui: Consolas, "Cascadia Mono", "Courier New", monospace;
-  --font-display: "Arial Narrow", "Segoe UI", Arial, sans-serif;
+  --font-body: "Rajdhani", "Segoe UI", sans-serif;
+  --font-ui: "Share Tech Mono", Consolas, monospace;
+  --font-display: "Chakra Petch", "Arial Narrow", sans-serif;
 
   --track: #242440;
   --btn-line: rgba(252, 238, 10, .55);
@@ -329,9 +329,9 @@ html[data-theme="punisher"] {
   --accent: #e5352b;
   --accent-2: #1e4a7a;
 
-  --font-body: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --font-ui: "Avenir Next", "Segoe UI", Avenir, sans-serif;
-  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: "Nunito", "Segoe UI", sans-serif;
+  --font-ui: "Quicksand", "Segoe UI", sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
 
   --track: #14203a;
   --btn-line: rgba(229, 53, 43, .55);

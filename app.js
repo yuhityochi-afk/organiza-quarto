@@ -1589,7 +1589,19 @@ async function handleItemPhoto(file) {
    ========================================================== */
 let phoneInfo = null;
 
+/* true so quando aberto pelo servidor local (serve.ps1), o unico
+   lugar que tem a API de fotos; no GitHub Pages / file:// nao tem */
+function isLocalHost() {
+  const h = location.hostname;
+  return h === 'localhost' || h === '127.0.0.1' || h === '[::1]' ||
+         /^192\.168\./.test(h) || /^10\./.test(h) || /^172\.(1[6-9]|2\d|3[01])\./.test(h);
+}
+
 async function detectPhoneApi() {
+  /* a API de fotos so existe no servidor local (serve.ps1);
+     em file:// ou no GitHub Pages nao faz sequer a pergunta
+     (evita um 404 barulhento no console) */
+  if (!isLocalHost()) { phoneInfo = null; return; }
   try {
     const r = await fetch('/api/info', { cache: 'no-store' });
     if (!r.ok) return;
@@ -1621,6 +1633,10 @@ async function openPhonePhotos() {
 async function renderPhoneGrid() {
   const grid = document.getElementById('phoneGrid');
   grid.innerHTML = '<p class="muted sm">Carregando…</p>';
+  if (!isLocalHost()) {
+    grid.innerHTML = '<p class="muted sm">Envio de fotos disponível só pelo servidor local — abra o programa pelo <b>iniciar-organiza-quarto.bat</b>.</p>';
+    return;
+  }
   try {
     const r = await fetch('/api/fotos', { cache: 'no-store' });
     if (!r.ok) throw new Error();
