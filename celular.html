@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Enviar foto · Organiza Quarto</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, "Segoe UI", system-ui, sans-serif;
+    background: #000; color: #fff; line-height: 1.45;
+    padding: 22px 18px 46px; min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  .brand {
+    font-size: .66rem; font-weight: 800; letter-spacing: .26em;
+    text-transform: uppercase; color: #8f8f98;
+    display: flex; align-items: center; gap: 10px;
+    animation: stepIn .55s cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+  .brand i {
+    width: 26px; height: 26px; border: 1px solid #fff; color: #fff;
+    display: grid; place-items: center; font-style: normal;
+    font-size: .6rem; font-weight: 800; letter-spacing: .02em;
+  }
+  h1 {
+    font-size: clamp(1.7rem, 8vw, 2.4rem); font-weight: 700;
+    letter-spacing: -.03em; margin: 22px 0 6px;
+    animation: stepIn .55s cubic-bezier(.22, 1, .36, 1) .08s backwards;
+  }
+  .sub {
+    color: #8f8f98; font-size: .9rem; margin-bottom: 22px;
+    animation: stepIn .55s cubic-bezier(.22, 1, .36, 1) .16s backwards;
+  }
+  @keyframes stepIn {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .step {
+    border: 1px solid rgba(255,255,255,.16); background: #0a0a0c;
+    padding: 18px; margin-bottom: 16px;
+    animation: stepIn .55s cubic-bezier(.22, 1, .36, 1) .24s backwards;
+  }
+  .step + .step { animation-delay: .36s; }
+  .step-label {
+    font-size: .58rem; font-weight: 800; letter-spacing: .22em;
+    text-transform: uppercase; color: #6b6b73; margin-bottom: 10px;
+  }
+
+  /* botao de captura */
+  .capture-row { display: flex; gap: 10px; }
+  .capture-row .capture { flex: 1; margin: 0; }
+  .capture {
+    display: block; width: 100%; text-align: center;
+    background: #fff; color: #000; border: 0; padding: 20px;
+    font-size: .82rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase;
+    cursor: pointer;
+    transition: transform .15s ease, background .15s ease;
+  }
+  .capture input { display: none; }
+  .capture:active { background: #d4d4d8; transform: scale(.97); }
+  .capture.alt { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.4); }
+  .capture.alt:active { background: rgba(255,255,255,.12); }
+  @media (max-width: 420px) { .capture-row { flex-direction: column; } }
+
+  .preview { margin-top: 14px; display: none; animation: previewIn .45s cubic-bezier(.22, 1, .36, 1); }
+  @keyframes previewIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+  .preview img {
+    width: 100%; max-height: 46vh; object-fit: contain;
+    background: #000; border: 1px solid rgba(255,255,255,.16);
+  }
+  .preview .row { display: flex; gap: 10px; margin-top: 12px; }
+  .btn {
+    flex: 1; padding: 15px; border-radius: 0; cursor: pointer;
+    font-size: .7rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,.3); background: transparent; color: #fff;
+  }
+  .btn.go { background: #fff; color: #000; border-color: #fff; }
+  .btn:active { transform: scale(.97); }
+  .btn { transition: transform .15s ease, opacity .2s ease; }
+  .btn:disabled { opacity: .45; }
+  /* envio em andamento: pulsa até a resposta chegar */
+  .btn.go:disabled { animation: sending .9s ease-in-out infinite; }
+  @keyframes sending { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+
+  .status {
+    margin-top: 14px; font-size: .78rem; color: #8f8f98; min-height: 20px;
+    display: flex; align-items: center; gap: 8px;
+    animation: stepIn .4s cubic-bezier(.22, 1, .36, 1);
+  }
+  .status.ok { color: #4ade80; }
+  .status.err { color: #fb7185; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; flex: none; }
+  .dot.off { background: #fb7185; }
+  /* pulso do ponto de conexão */
+  .dot::after {
+    content: ""; position: absolute; inset: 0; border-radius: 50%;
+    background: inherit;
+    animation: dotPing 2.2s cubic-bezier(0, 0, .2, 1) infinite;
+  }
+  .dot { position: relative; }
+  @keyframes dotPing {
+    0% { transform: scale(1); opacity: .7; }
+    70%, 100% { transform: scale(3); opacity: 0; }
+  }
+
+  .grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  }
+  .cell {
+    position: relative; aspect-ratio: 3 / 4; background: #0d0d0f; border: 1px solid rgba(255,255,255,.1);
+    animation: cellIn .45s cubic-bezier(.22, 1, .36, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 45ms);
+    transition: transform .15s ease, border-color .15s ease;
+  }
+  .cell:active { transform: scale(.96); border-color: rgba(255,255,255,.4); }
+  @keyframes cellIn {
+    from { opacity: 0; transform: translateY(14px) scale(.94); }
+    to { opacity: 1; transform: none; }
+  }
+  .cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cell .del {
+    position: absolute; top: 4px; right: 4px; width: 26px; height: 26px;
+    border: 0; background: rgba(0,0,0,.72); color: #fff; font-size: .8rem; border-radius: 2px;
+    transition: transform .15s ease, background .15s ease;
+  }
+  .cell .del:active { transform: scale(.8); background: #fb7185; }
+  .empty-list { color: #6b6b73; font-size: .82rem; }
+
+  /* visualizador em tela cheia */
+  .cell { cursor: zoom-in; }
+  .lightbox {
+    position: fixed; inset: 0; z-index: 50;
+    background: rgba(0,0,0,.94);
+    display: flex; align-items: center; justify-content: center;
+    padding: 44px 12px 12px;
+    animation: lb-in .18s ease;
+  }
+  .lightbox[hidden] { display: none; }
+  @keyframes lb-in { from { opacity: 0; } to { opacity: 1; } }
+  .lightbox img {
+    max-width: 100%; max-height: 100%;
+    object-fit: contain; box-shadow: 0 20px 60px -20px rgba(0,0,0,.9);
+    animation: lb-zoom .34s cubic-bezier(.34, 1.56, .64, 1);
+  }
+  @keyframes lb-zoom {
+    from { opacity: 0; transform: scale(.85); }
+    to { opacity: 1; transform: none; }
+  }
+  .lightbox .lb-close {
+    position: absolute; top: 10px; right: 12px;
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.4); background: rgba(0,0,0,.6);
+    color: #fff; font-size: 1.1rem;
+  }
+  .lightbox .lb-name {
+    position: absolute; top: 16px; left: 14px; right: 64px;
+    font-size: .66rem; letter-spacing: .08em; color: #8f8f98;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  .hint {
+    font-size: .74rem; color: #6b6b73; margin-top: 18px; line-height: 1.6;
+    border-top: 1px solid rgba(255,255,255,.12); padding-top: 14px;
+    animation: stepIn .55s cubic-bezier(.22, 1, .36, 1) .46s backwards;
+  }
+  .hint b { color: #d4d4d8; }
+  a { color: #fff; }
+
+  /* movimento reduzido: tudo estático */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .001ms !important;
+      animation-delay: 0ms !important;
+    }
+    .dot::after { display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="brand"><i>OQ</i> Organiza Quarto</div>
+
+  <h1>Enviar foto</h1>
+  <p class="sub">Tire a foto aqui e ela aparece no catálogo do PC na hora.</p>
+
+  <div class="step">
+    <div class="step-label">1 · Escolher / tirar a foto</div>
+    <div class="capture-row">
+      <label class="capture">
+        📷 Tirar foto
+        <input type="file" id="file" accept="image/*" capture="environment">
+      </label>
+      <label class="capture alt">
+        🖼️ Foto da galeria
+        <input type="file" id="fileGallery" accept="image/*">
+      </label>
+    </div>
+
+    <div class="preview" id="preview">
+      <img id="previewImg" alt="Pré-visualização">
+      <div class="row">
+        <button class="btn" id="cancel">Cancelar</button>
+        <button class="btn go" id="send">Enviar agora</button>
+      </div>
+    </div>
+
+    <div class="status" id="status"><span class="dot" id="netDot"></span><span id="statusText">Verificando conexão…</span></div>
+  </div>
+
+  <div class="step">
+    <div class="step-label">2 · Já enviadas (<span id="count">0</span>)</div>
+    <div class="grid" id="grid"></div>
+    <div class="empty-list" id="empty">Nenhuma foto enviada ainda.</div>
+  </div>
+
+  <div class="hint">
+    No PC, abra o catálogo e clique em <b>Fotos do celular</b> para usar a imagem como capa de um item.
+    As fotos ficam em <b>fotos-recebidas</b>, dentro da pasta do programa.
+  </div>
+
+  <!-- visualizador em tela cheia -->
+  <div class="lightbox" id="lightbox" hidden>
+    <span class="lb-name" id="lbName"></span>
+    <button class="lb-close" id="lbClose" aria-label="Fechar">✕</button>
+    <img id="lbImg" alt="Foto em tamanho real">
+  </div>
+
+<script>
+'use strict';
+
+const $ = s => document.querySelector(s);
+let pendingBlob = null;
+
+/* ---------- status de rede ---------- */
+async function checkNet() {
+  try {
+    const r = await fetch('/api/info', { cache: 'no-store' });
+    if (!r.ok) throw new Error();
+    const d = await r.json();
+    $('#netDot').classList.remove('off');
+    $('#statusText').textContent = d.localOnly
+      ? 'Conectado ao PC (só neste aparelho — libere a rede no PC)'
+      : 'Conectado ao PC · ' + d.ip;
+  } catch (e) {
+    $('#netDot').classList.add('off');
+    $('#statusText').textContent = 'Sem conexão com o PC';
+  }
+}
+
+/* ---------- escolha da foto (câmera ou galeria) ---------- */
+async function handlePhotoPick(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    const bmp = await createImageBitmap(file);
+    const max = 1600;
+    const scale = Math.min(1, max / Math.max(bmp.width, bmp.height));
+    const w = Math.round(bmp.width * scale), h = Math.round(bmp.height * scale);
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    c.getContext('2d').drawImage(bmp, 0, 0, w, h);
+    bmp.close();
+    pendingBlob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
+    $('#previewImg').src = URL.createObjectURL(pendingBlob);
+    $('#preview').style.display = 'block';
+    setStatus('Foto pronta para enviar.', '');
+    $('#preview').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  } catch (err) {
+    setStatus('Não consegui ler essa imagem. Tente outra.', 'err');
+  }
+  e.target.value = '';
+}
+$('#file').addEventListener('change', handlePhotoPick);
+$('#fileGallery').addEventListener('change', handlePhotoPick);
+
+function setStatus(text, cls) {
+  $('#statusText').textContent = text;
+  const st = $('#status');
+  st.className = 'status' + (cls ? ' ' + cls : '');
+  /* reinicia a animação de entrada do aviso */
+  st.style.animation = 'none';
+  void st.offsetWidth;
+  st.style.animation = '';
+}
+
+/* ---------- envio ---------- */
+$('#cancel').addEventListener('click', () => {
+  pendingBlob = null;
+  $('#preview').style.display = 'none';
+  setStatus('Envio cancelado.', '');
+});
+
+$('#send').addEventListener('click', async () => {
+  if (!pendingBlob) return;
+  const btn = $('#send');
+  btn.disabled = true;
+  btn.textContent = 'Enviando…';
+  try {
+    const r = await fetch('/enviar-foto', {
+      method: 'POST',
+      headers: { 'Content-Type': 'image/jpeg' },
+      body: pendingBlob
+    });
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.erro || 'falha');
+    setStatus('✓ Foto enviada — já está no catálogo.', 'ok');
+    pendingBlob = null;
+    $('#preview').style.display = 'none';
+    loadList();
+  } catch (err) {
+    setStatus('Falha no envio: ' + (err.message || 'tente novamente'), 'err');
+  }
+  btn.disabled = false;
+  btn.textContent = 'Enviar agora';
+});
+
+/* ---------- lista do que já foi enviado ---------- */
+async function loadList() {
+  try {
+    const r = await fetch('/api/fotos', { cache: 'no-store' });
+    const d = await r.json();
+    const fotos = d.fotos || [];
+    $('#count').textContent = fotos.length;
+    $('#empty').style.display = fotos.length ? 'none' : 'block';
+    $('#grid').innerHTML = fotos.map((n, i) => `
+      <div class="cell" style="--i:${Math.min(i, 11)}">
+        <img src="/fotos/${encodeURIComponent(n)}" alt="" loading="lazy">
+        <button class="del" data-name="${encodeURIComponent(n)}" title="Apagar">✕</button>
+      </div>`).join('');
+  } catch (e) { /* servidor fora do ar */ }
+}
+
+$('#grid').addEventListener('click', async e => {
+  const b = e.target.closest('.del');
+  if (b) {
+    if (!confirm('Apagar essa foto?')) return;
+    await fetch('/fotos/' + b.dataset.name, { method: 'DELETE' });
+    loadList();
+    return;
+  }
+  // clicou na foto: abre em tela cheia
+  const cell = e.target.closest('.cell');
+  if (!cell) return;
+  const img = cell.querySelector('img');
+  if (!img) return;
+  openLightbox(img.src, decodeURIComponent(cell.querySelector('.del')?.dataset.name || '') || img.src.split('/').pop());
+});
+
+/* ---------- visualizador em tela cheia ---------- */
+function openLightbox(src, name) {
+  $('#lbImg').src = src;
+  $('#lbName').textContent = name;
+  $('#lightbox').hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  $('#lightbox').hidden = true;
+  $('#lbImg').src = '';
+  document.body.style.overflow = '';
+}
+$('#lbClose').addEventListener('click', closeLightbox);
+$('#lightbox').addEventListener('click', e => {
+  if (e.target.id === 'lightbox' || e.target.id === 'lbImg') closeLightbox();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !$('#lightbox').hidden) closeLightbox();
+});
+
+checkNet();
+loadList();
+setInterval(checkNet, 15000);
+</script>
+</body>
+</html>

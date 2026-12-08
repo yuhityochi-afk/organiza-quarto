@@ -1,0 +1,10 @@
+# musicas.rar e grande demais para o GitHub (limite rigido de 100 MB por arquivo)
+musicas.rar
+
+# fotos enviadas pelo celular - ficam so no servidor local
+fotos-recebidas/
+
+# sistema
+Thumbs.db
+Desktop.ini
+.DS_Store

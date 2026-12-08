@@ -1,0 +1,85 @@
+====================================================================
+FONTES TEMÁTICAS — Organiza Quarto
+====================================================================
+
+BOA NOTÍCIA: as fontes já vêm DENTRO DO PROJETO, na pasta fonts/
+(declaradas no arquivo fontes.css). Você NÃO precisa instalar nada —
+basta abrir o app normalmente (iniciar-organiza-quarto.bat) e cada
+tema já nasce com a sua cara.
+
+Esta lista fica aqui como referência (nomes, links e licença), caso
+queira rebaixar alguma fonte atualizada ou usar em outro projeto.
+
+--------------------------------------------------------------------
+ONDE ESTÃO NO PROJETO
+--------------------------------------------------------------------
+  pasta:      fonts\  (15 arquivos .ttf, ~6 MB)
+  declarações: fontes.css (ligado no index.html antes do style.css)
+  uso:        cada tema usa as fontes via variáveis --font-body,
+              --font-ui e --font-display no temas.css.
+
+--------------------------------------------------------------------
+1. TEMA STEAMPUNK (latão, couro, tipos vitorianos)
+--------------------------------------------------------------------
+  Fonte de títulos (display):  Cinzel
+    https://fonts.google.com/specimen/Cinzel
+
+  Fonte de textos (corpo):     EB Garamond
+    https://fonts.google.com/specimen/EB+Garamond
+
+  Fonte de interface (botões): IBM Plex Mono
+    https://fonts.google.com/specimen/IBM+Plex+Mono
+
+--------------------------------------------------------------------
+2. TEMA PHOEBE (etéreo, suave, brilho verde/roxo)
+--------------------------------------------------------------------
+  Fonte de títulos (display):  Cormorant Garamond
+    https://fonts.google.com/specimen/Cormorant+Garamond
+
+  Fonte de textos (corpo):     Nunito
+    https://fonts.google.com/specimen/Nunito
+
+  Fonte de interface (botões): Quicksand
+    https://fonts.google.com/specimen/Quicksand
+
+--------------------------------------------------------------------
+3. TEMA OLIVIA (rosa/azul, clean, moderninho)
+--------------------------------------------------------------------
+  Fonte de títulos (display):  Poppins
+    https://fonts.google.com/specimen/Poppins
+
+  Fonte de textos (corpo):     Inter
+    https://fonts.google.com/specimen/Inter
+
+  Fonte de interface (botões): Inter (a mesma do corpo)
+    https://fonts.google.com/specimen/Inter
+
+--------------------------------------------------------------------
+4. TEMA EDGERUNNERS (cyberpunk, neon amarelo)
+--------------------------------------------------------------------
+  Fonte de títulos (display):  Chakra Petch
+    https://fonts.google.com/specimen/Chakra+Petch
+
+  Fonte de textos (corpo):     Rajdhani
+    https://fonts.google.com/specimen/Rajdhani
+
+  Fonte de interface (botões): Share Tech Mono
+    https://fonts.google.com/specimen/Share+Tech+Mono
+
+--------------------------------------------------------------------
+LICENÇA
+--------------------------------------------------------------------
+Todas são licenças livres (SIL Open Font License / Apache),
+gratuitas para uso pessoal e comercial. Os arquivos .ttf estão
+copiados na pasta fonts/ para o app funcionar offline.
+
+--------------------------------------------------------------------
+RESUMO RÁPIDO (11 famílias / 15 arquivos)
+--------------------------------------------------------------------
+  Steampunk:   Cinzel · EB Garamond · IBM Plex Mono
+  Phoebe:      Cormorant Garamond · Nunito · Quicksand
+  Olivia:      Poppins · Inter
+  Edgerunners: Chakra Petch · Rajdhani · Share Tech Mono
+
+Troque de tema no app (botão "Tema") para ver a diferença na hora.
+====================================================================

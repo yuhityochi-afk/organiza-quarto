@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organiza Quarto — Catálogo de itens</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="temas.css">
+<link rel="stylesheet" href="cenas.css">
+<script>
+  // aplica o tema salvo antes de pintar (evita flash branco/preto)
+  try {
+    var t = localStorage.getItem('organiza-quarto:tema');
+    // migração: o tema "cyberpunk" voltou, agora como Edgerunners
+    if (t === 'cyberpunk') { t = 'edgerunners'; localStorage.setItem('organiza-quarto:tema', t); }
+    if (t && t !== 'padrao') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">OQ</span>
+    <div class="brand-text">
+      <h1>Organiza Quarto</h1>
+      <p>Catálogo de itens · limpeza e organização</p>
+    </div>
+  </div>
+
+  <nav class="tabs" id="tabs" aria-label="Abas">
+    <button class="tab active" data-action="go" data-tab="overview">Visão geral</button>
+    <button class="tab" data-action="go" data-tab="item">Item</button>
+    <button class="tab" data-action="go" data-tab="spaces">Espaços &amp; sugestões</button>
+  </nav>
+
+  <div class="topbar-actions">
+    <span class="save-status" id="saveStatus" aria-live="polite"></span>
+    <button class="btn ghost sm" data-action="theme-open" title="Trocar o tema visual">🎨 Tema</button>
+    <button class="btn ghost sm" data-action="export" title="Salvar cópia dos dados em um arquivo">Exportar</button>
+    <button class="btn ghost sm" data-action="import" title="Restaurar dados de um arquivo">Importar</button>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ ABA 1 · VISÃO GERAL ============ -->
+  <section id="tab-overview" class="panel active">
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-inner">
+        <span>limpar · organizar · exposição &amp; utilidade · certeza · provável · guardar · </span>
+        <span>limpar · organizar · exposição &amp; utilidade · certeza · provável · guardar · </span>
+        <span>limpar · organizar · exposição &amp; utilidade · certeza · provável · guardar · </span>
+        <span>limpar · organizar · exposição &amp; utilidade · certeza · provável · guardar · </span>
+      </div>
+    </div>
+
+    <div class="stats" id="stats"></div>
+    <div class="party-hp" id="healthSummary"></div>
+
+    <div class="toolbar">
+      <div class="search">
+        <span class="search-ico">🔍</span>
+        <input id="search" type="search" placeholder="Buscar item, descrição ou local…">
+      </div>
+
+      <div class="chip-row" data-groupfilter="cat">
+        <span class="chip-label">Categoria</span>
+        <button class="chip active" data-fcat="todas">Todas</button>
+        <button class="chip" data-fcat="decoracao">🖼️ Exposição</button>
+        <button class="chip" data-fcat="utilidade">🛠️ Utilidade</button>
+      </div>
+
+      <div class="chip-row" data-groupfilter="group">
+        <span class="chip-label">Uso</span>
+        <button class="chip active" data-fgroup="todos">Todos</button>
+        <button class="chip" data-fgroup="certeza">Certeza</button>
+        <button class="chip" data-fgroup="provavel">Provável</button>
+        <button class="chip" data-fgroup="guardar">Guardar</button>
+        <button class="chip" data-fgroup="exposicao">Exposição</button>
+      </div>
+
+      <div class="chip-row" data-groupfilter="status">
+        <span class="chip-label">Situação</span>
+        <button class="chip active" data-fstatus="todos">Todos</button>
+        <button class="chip" data-fstatus="sim">Guardados</button>
+        <button class="chip" data-fstatus="nao">Pendentes</button>
+      </div>
+
+      <div class="chip-row" data-groupfilter="cond">
+        <span class="chip-label">Integridade</span>
+        <button class="chip active" data-fcond="todos">Todos</button>
+        <button class="chip" data-fcond="bom">Bom estado</button>
+        <button class="chip" data-fcond="precisa">Precisa conserto</button>
+        <button class="chip" data-fcond="consertado">Consertados</button>
+        <button class="chip" data-fcond="perdido">Sem conserto</button>
+      </div>
+
+      <div class="chip-row">
+        <label class="chip-label" for="sortSel">Ordenar</label>
+        <select id="sortSel" class="sort-sel">
+          <option value="padrao">Como cadastrei</option>
+          <option value="nome">Nome (A–Z)</option>
+          <option value="grupo">Uso: certeza primeiro</option>
+          <option value="pendentes">Pendentes primeiro</option>
+          <option value="integridade">Integridade: pior primeiro</option>
+        </select>
+      </div>
+
+      <button class="btn primary" data-action="new-item">＋ Novo item</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- ============ ABA 2 · ITEM ============ -->
+  <section id="tab-item" class="panel">
+    <div id="itemContent"></div>
+  </section>
+
+  <!-- ============ ABA 3 · ESPAÇOS & SUGESTÕES ============ -->
+  <section id="tab-spaces" class="panel">
+    <div id="spacesContent"></div>
+  </section>
+
+</main>
+
+<!-- ============ MODAL: NOVO ITEM ============ -->
+<div class="backdrop" id="itemModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="itemModalTitle">
+    <div class="modal-head">
+      <h2 id="itemModalTitle">＋ Novo item</h2>
+      <button class="icon-btn" data-close="itemModal" aria-label="Fechar">✕</button>
+    </div>
+    <form id="itemForm" class="modal-body">
+      <label class="lbl" for="f-name">Nome *</label>
+      <input class="input" id="f-name" name="name" required placeholder="ex.: Caneta preta" autocomplete="off">
+
+      <label class="lbl" for="f-desc">Descrição</label>
+      <textarea class="input" id="f-desc" name="description" rows="2" placeholder="Para que serve, onde foi visto pela última vez…"></textarea>
+
+      <span class="lbl">Categoria</span>
+      <div class="chip-row">
+        <label class="chip"><input type="radio" name="category" value="decoracao" checked><span>🖼️ Exposição</span></label>
+        <label class="chip"><input type="radio" name="category" value="utilidade"><span>🛠️ Utilidade</span></label>
+      </div>
+
+      <!-- some quando a categoria é Exposição (ver updGroupBlock no app.js) -->
+      <div id="groupBlock">
+        <span class="lbl">Frequência de uso</span>
+        <div class="group-cards">
+          <label class="gcard gc-certeza">
+            <input type="radio" name="group" value="certeza" checked>
+            <span class="gi">✅</span><b>Certeza</b><small>Necessário de fácil acesso</small>
+          </label>
+          <label class="gcard gc-provavel">
+            <input type="radio" name="group" value="provavel">
+            <span class="gi">🟡</span><b>Provável</b><small>Pode usar · média prioridade</small>
+          </label>
+          <label class="gcard gc-guardar">
+            <input type="radio" name="group" value="guardar">
+            <span class="gi">📦</span><b>Guardar</b><small>Não uso agora</small>
+          </label>
+        </div>
+      </div>
+
+      <label class="lbl" for="f-sug">Local sugerido</label>
+      <input class="input" id="f-sug" name="sugLocal" placeholder="ex.: guardar no estojo" autocomplete="off">
+
+      <span class="lbl">Emoji da capa <small class="muted">(se não houver foto)</small></span>
+      <div class="emoji-row" id="emojiRow">
+        <button type="button" class="emoji active" data-emoji="📦">📦</button>
+        <button type="button" class="emoji" data-emoji="🖊️">🖊️</button>
+        <button type="button" class="emoji" data-emoji="📚">📚</button>
+        <button type="button" class="emoji" data-emoji="🖼️">🖼️</button>
+        <button type="button" class="emoji" data-emoji="💡">💡</button>
+        <button type="button" class="emoji" data-emoji="🧸">🧸</button>
+        <button type="button" class="emoji" data-emoji="🎮">🎮</button>
+        <button type="button" class="emoji" data-emoji="👟">👟</button>
+        <button type="button" class="emoji" data-emoji="👕">👕</button>
+        <button type="button" class="emoji" data-emoji="🔑">🔑</button>
+        <button type="button" class="emoji" data-emoji="🎒">🎒</button>
+        <button type="button" class="emoji" data-emoji="🕯️">🕯️</button>
+        <button type="button" class="emoji" data-emoji="📱">📱</button>
+        <button type="button" class="emoji" data-emoji="⌚">⌚</button>
+        <button type="button" class="emoji" data-emoji="🧢">🧢</button>
+        <button type="button" class="emoji" data-emoji="☕">☕</button>
+      </div>
+
+      <label class="lbl" for="f-photo">Foto de capa</label>
+      <input class="input" type="file" id="f-photo" accept="image/*">
+      <div class="photo-preview" id="photoPreview" hidden><img alt="Pré-visualização"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" data-close="itemModal">Cancelar</button>
+        <button type="submit" class="btn primary">Salvar item</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ MODAL: NOVO ESPAÇO ============ -->
+<div class="backdrop" id="spaceModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="spaceModalTitle">
+    <div class="modal-head">
+      <h2 id="spaceModalTitle">＋ Novo espaço</h2>
+      <button class="icon-btn" data-close="spaceModal" aria-label="Fechar">✕</button>
+    </div>
+    <form id="spaceForm" class="modal-body">
+      <label class="lbl" for="s-name">Nome *</label>
+      <input class="input" id="s-name" name="name" required placeholder="ex.: Estojo da mesa" autocomplete="off">
+
+      <label class="lbl" for="s-type">Tipo</label>
+      <select class="input" id="s-type" name="type">
+        <option value="estojo">✏️ Estojo</option>
+        <option value="gaveta">🗃️ Gaveta</option>
+        <option value="prateleira">🧱 Prateleira</option>
+        <option value="armario">🚪 Armário</option>
+        <option value="caixa">📦 Caixa</option>
+        <option value="mesa">🪵 Mesa</option>
+        <option value="mural">🖼️ Mural/Parede</option>
+        <option value="estante">📚 Estante</option>
+        <option value="outro">📍 Outro</option>
+      </select>
+
+      <label class="lbl" for="s-where">Onde fica</label>
+      <input class="input" id="s-where" name="where" placeholder="ex.: em cima da mesa de estudos" autocomplete="off">
+
+      <label class="lbl" for="s-cap">Capacidade (cabe quantos itens)</label>
+      <input class="input" type="number" id="s-cap" name="capacity" min="1" max="99" value="5">
+
+      <span class="lbl">Serve para</span>
+      <div class="chip-row">
+        <label class="chip"><input type="checkbox" name="cats" value="decoracao" checked><span>🖼️ Exposição</span></label>
+        <label class="chip"><input type="checkbox" name="cats" value="utilidade" checked><span>🛠️ Utilidade</span></label>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" data-close="spaceModal">Cancelar</button>
+        <button type="submit" class="btn primary">Salvar espaço</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ MODAL: FOTOS DO CELULAR ============ -->
+<div class="backdrop" id="phoneModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="phoneModalTitle">
+    <div class="modal-head">
+      <h2 id="phoneModalTitle">Fotos do celular</h2>
+      <button class="icon-btn" data-close="phoneModal" aria-label="Fechar">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="phone-help">
+        <img class="qr" id="phoneQr" alt="QR code para abrir no celular" hidden>
+        <div class="phone-steps">
+          <span class="lbl" style="margin-top:0">Como enviar</span>
+          <ol>
+            <li>Com o celular na <b>mesma rede Wi-Fi</b> do PC, abra:<br>
+              <a id="phoneUrl" href="#" target="_blank" rel="noopener">…</a></li>
+            <li>Toque em <b>Tirar foto</b> e depois em <b>Enviar agora</b></li>
+            <li>Volte aqui — a foto aparece na lista abaixo</li>
+          </ol>
+        </div>
+      </div>
+
+      <span class="lbl">Escolher como capa do item</span>
+      <div class="phone-grid" id="phoneGrid"></div>
+
+      <div class="modal-actions">
+        <button class="btn ghost" data-close="phoneModal">Fechar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SPLASH: ESCOLHA DE TEMA ============ -->
+<div class="splash" id="themeSplash" hidden>
+  <div class="splash-box">
+    <div class="splash-kicker">Organiza Quarto</div>
+    <h2>Escolha seu tema</h2>
+    <p>Você pode trocar depois pelo botão 🎨 Tema no topo da tela.</p>
+
+    <div id="themeMain">
+    <div class="theme-grid">
+      <button class="theme-card" data-action="theme-pick" data-theme="steampunk">
+        <span class="theme-check">Atual</span>
+        <span class="theme-preview tp-steampunk">
+          <span class="tp-top"><span class="tp-dot"></span>Latão &amp; couro<span class="tp-line"></span></span>
+          <span class="tp-cards">
+            <span class="tp-card"><span class="tp-bg" style="position:absolute;inset:0"></span><span class="tp-tag"></span></span>
+            <span class="tp-card"><span class="tp-bg" style="position:absolute;inset:0"></span><span class="tp-tag"></span></span>
+            <span class="tp-card"><span class="tp-bg" style="position:absolute;inset:0"></span><span class="tp-tag"></span></span>
+          </span>
+        </span>
+        <span class="theme-info">
+          <b>Steampunk</b>
+          <span>Latão envelhecido, couro e tipos serifados — visual de oficina vitoriana.</span>
+          <span class="theme-cenas">5 cenas: oficina, dirigível, estação, fábrica e observatório</span>
+        </span>
+      </button>
+
+      <button class="theme-card" data-action="theme-group" data-group="phoebe">
+        <span class="theme-check">Atual</span>
+        <span class="theme-badge">2 álbuns</span>
+        <span class="theme-preview tp-phoebe">
+          <span class="tp-top"><span class="tp-dot"></span>Lost Weekend · 2026<span class="tp-line"></span></span>
+          <span class="tp-cards">
+            <span class="tp-card"><span class="tp-bg" style="position:absolute;inset:0"></span><span class="tp-tag"></span></span>
+            <span class="tp-card"><span class="tp-bg" style="position:absolute;inset:0"></span><span class="tp-tag"></span></span>
+            <span class="tp-card"><span class="tp-bg" style="position:absolute;inset:0"></span><span class="tp-tag"></span></span>
+          </span>
+        </span>
+        <span class="theme-info">
+          <b>Phoebe Bridgers</b>
+          <span>Dois álbuns para escolher: <i>Lost Weekend</i> (2026) e <i>Punisher</i> (2020).</span>
+          <span class="theme-cenas">27 cenas · clique para escolher o álbum</span>
+        </span>
+      </button>
+
+      <button class="theme-card" data-action="theme-pick" data-theme="olivia">
+        <span class="theme-check">Atual</span>
+        <span class="theme-preview tp-olivia">
+          <span class="tp-top"><span class="tp-dot"></span>Céu &amp; rosa bebê<span class="tp-line"></span></span>
+          <span class="tp-cards">
+            <span class="tp-card"><span class="tp-bg" style="position:absolute;inset:0"></span><span class="tp-tag"></span></span>
+            <span class="tp-card"><span class="tp-bg" style="position:absolute;inset:0"></span><span class="tp-tag"></span></span>
+            <span class="tp-card"><span class="tp-bg" style="position:absolute;inset:0"></span><span class="tp-tag"></span></span>
+          </span>
+        </span>
+        <span class="theme-info">
+          <b>Olivia Rodrigo</b>
+          <span>Inspirado no álbum <i>you seem pretty sad for a girl so in love</i> (2026): céu azul, rosa bebê e clima de balanço no ar.</span>
+          <span class="theme-cenas">13 cenas: do lado “Girl So in Love” ao “You Seem Pretty Sad”</span>
+        </span>
+      </button>
+
+      <button class="theme-card" data-action="theme-pick" data-theme="edgerunners">
+        <span class="theme-check">Atual</span>
+        <span class="theme-preview tp-edgerunners">
+          <span class="tp-top"><span class="tp-dot"></span>Night City<span class="tp-line"></span></span>
+          <span class="tp-cards">
+            <span class="tp-card"><span class="tp-bg" style="position:absolute;inset:0"></span><span class="tp-tag"></span></span>
+            <span class="tp-card"><span class="tp-bg" style="position:absolute;inset:0"></span><span class="tp-tag"></span></span>
+            <span class="tp-card"><span class="tp-bg" style="position:absolute;inset:0"></span><span class="tp-tag"></span></span>
+          </span>
+        </span>
+        <span class="theme-info">
+          <b>Cyberpunk Edgerunners</b>
+          <span>Inspirado em <i>Cyberpunk: Edgerunners</i>: amarelo de alerta, magenta glitch, scanlines de CRT e cantos duros de Night City.</span>
+          <span class="theme-cenas">9 cenas: músicas e momentos do anime</span>
+        </span>
+      </button>
+    </div>
+
+    <button class="splash-skip" data-action="theme-skip">Continuar com o tema padrão</button>
+    </div>
+
+    <div class="theme-sub" id="themeSub" hidden>
+      <div class="sub-title">Phoebe Bridgers · escolha o álbum</div>
+      <div class="theme-grid">
+      <button class="theme-card" data-action="theme-pick" data-theme="phoebe">
+        <span class="theme-check">Atual</span>
+        <span class="theme-preview tp-phoebe">
+          <span class="tp-top"><span class="tp-dot"></span>Lost Weekend · 2026<span class="tp-line"></span></span>
+          <span class="tp-cards">
+            <span class="tp-card"><span class="tp-bg" style="position:absolute;inset:0"></span><span class="tp-tag"></span></span>
+            <span class="tp-card"><span class="tp-bg" style="position:absolute;inset:0"></span><span class="tp-tag"></span></span>
+            <span class="tp-card"><span class="tp-bg" style="position:absolute;inset:0"></span><span class="tp-tag"></span></span>
+          </span>
+        </span>
+        <span class="theme-info">
+          <b>Phoebe Bridgers · Lost Weekend</b>
+          <span>Inspirado no álbum <i>Lost Weekend</i> (2026): preto profundo com uma faixa de luz teal, aurora azul-esverdeada e grão analógico.</span>
+          <span class="theme-cenas">16 cenas: uma para cada faixa de Lost Weekend</span>
+        </span>
+      </button>
+
+      <button class="theme-card" data-action="theme-pick" data-theme="punisher">
+        <span class="theme-check">Atual</span>
+        <span class="theme-preview tp-punisher">
+          <span class="tp-top"><span class="tp-dot"></span>Punisher · 2020<span class="tp-line"></span></span>
+          <span class="tp-cards">
+            <span class="tp-card"><span class="tp-bg" style="position:absolute;inset:0"></span><span class="tp-tag"></span></span>
+            <span class="tp-card"><span class="tp-bg" style="position:absolute;inset:0"></span><span class="tp-tag"></span></span>
+            <span class="tp-card"><span class="tp-bg" style="position:absolute;inset:0"></span><span class="tp-tag"></span></span>
+          </span>
+        </span>
+        <span class="theme-info">
+          <b>Phoebe Bridgers · Punisher</b>
+          <span>Inspirado na capa de <i>Punisher</i> (2020): céu azul-marinho estrelado, rochas negras e o chão iluminado em vermelho.</span>
+          <span class="theme-cenas">11 cenas: uma para cada faixa de Punisher</span>
+        </span>
+      </button>
+      </div>
+      <button class="splash-skip" data-action="theme-back">← Voltar aos temas</button>
+    </div>
+  </div>
+</div>
+
+<!-- input oculto usado para escolher a foto de capa -->
+<input type="file" id="photoInput" accept="image/*" hidden>
+
+<!-- ============ LIGHTBOX: IMAGEM INTEIRA DO ITEM ============ -->
+<div class="lightbox" id="photoLightbox" hidden>
+  <span class="lb-name" id="lbTitle"></span>
+  <button class="lb-close" id="lbClose" aria-label="Fechar">✕</button>
+  <img id="lbImg" alt="Imagem inteira">
+  <span class="lb-hint">clique fora ou pressione Esc para fechar</span>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="icones.js"></script>
+<script src="cenas.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

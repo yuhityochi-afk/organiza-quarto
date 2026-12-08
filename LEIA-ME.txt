@@ -1,0 +1,137 @@
+PASTA DE MÚSICAS DO ORGANIZA QUARTO
+
+Coloque aqui os seus arquivos de áudio, com EXATAMENTE estes nomes
+(também funcionam .m4a, .ogg e .wav no lugar de .mp3).
+
+Com a música tocando, a cena só muda quando a faixa terminar.
+Atalho: tecla P toca/pausa.
+
+KARAOKÊ (letra no canto esquerdo)
+  Para cada música, coloque ao lado do áudio um arquivo de letra com o MESMO nome:
+    lost-boys.mp3  +  lost-boys.lrc
+  O programa não traz letras; use as suas (.lrc é o formato padrão de letra sincronizada).
+  Formato do .lrc, uma linha por verso, com o tempo em que ele começa:
+    [00:12.50] texto do verso
+    [00:17.00] texto do próximo verso
+  - Se a letra aparecer adiantada ou atrasada, use os botões − e + no painel (meio segundo cada).
+  - Um .lrc sem tempos, ou um .txt, também funciona: a letra rola sozinha durante a música.
+  - Tecla L mostra/oculta o painel.
+
+SINCRONIZAR A LETRA (quando os tempos do .lrc estiverem fora)
+  1. Toque a música e clique em "Sincronizar" no painel da letra (a música volta ao início).
+  2. Aperte ESPAÇO no instante em que cada verso começa. Backspace volta um verso, Esc cancela.
+     O botão 1× deixa a música em 0,75× para marcar com mais precisão.
+  3. Ao marcar o último verso, os tempos ficam salvos neste navegador.
+  4. Para guardar de vez, clique em ⬇ .lrc e substitua o arquivo da pasta musicas pelo baixado.
+     "↺ Original" descarta a sincronização salva e volta aos tempos do arquivo.
+
+
+PLANTA INTERATIVA (aba Espaços & sugestões)
+  No topo da aba tem a planta do quarto em estilo de desenho de arquitetura:
+  parede em traço dupla, porta com arco de abertura, janelas, eixos A-B-C/1-2-3,
+  cotas de dimensão, escala gráfica, seta do norte e carimbo com a data.
+  - Arraste cada etiqueta para posicioná-la (a posição fica salva).
+  - Clique numa etiqueta para ver o que tem dentro, com "Editar" e "Ver na lista".
+  - "↺ Recolocar em grade" devolve tudo para a grade organizada.
+  - Espaços novos aparecem numa faixa embaixo até você arrastá-los.
+  - "⚙️ Customizar" abre o painel para ajustar a planta ao seu quarto de verdade:
+      · comprimento e largura em metros (mudam as cotas, o formato do desenho
+        e a escala gráfica);
+      · em qual parede fica a porta e onde (use o deslizador);
+      · janelas: parede e posição de cada uma, com "＋ Janela" e "✕" para remover;
+      · etiquetas: rotação dos nomes (0° / 90° / 270°) e tamanho — aplica a
+        todas de uma vez e vira o padrão dos espaços novos.
+    Tudo é salvo automaticamente.
+  - Clique numa etiqueta para abrir o detalhe dela e ajustar só aquela:
+      · "↻ Girar" gira o nome (0° → 90° → 270° → 0°) — ou clique no ↻
+        flutuante que aparece acima/abaixo da etiqueta selecionada;
+      · "Tam." é o deslizador de tamanho daquela etiqueta (60% a 160%);
+      · "↺" devolve a etiqueta ao padrão global (só aparece se você mudou algo).
+    Ao clicar na etiqueta, a página rola sozinha até o painel de detalhes.
+
+
+FONTES TEMÁTICAS (uma cara diferente para cada tema)
+  Cada tema do app (Steampunk, Phoebe, Olivia, Edgerunners) tem as suas
+  próprias fontes de títulos, textos e botões — e elas já vêm DENTRO
+  DO PROJETO (pasta fonts\ + fontes.css): não é preciso instalar nada.
+  Resumo:
+      Steampunk:   Cinzel · EB Garamond · IBM Plex Mono
+      Phoebe:      Cormorant Garamond · Nunito · Quicksand
+      Olivia:      Poppins · Inter
+      Edgerunners: Chakra Petch · Rajdhani · Share Tech Mono
+  Os nomes, links de download e licença estão em FONTES-TEMATICAS.txt.
+
+
+ÍCONES DOS ITENS (desenhados em SVG)
+  As capas dos itens do catálogo mostram ícones próprios em vez de emoji —
+  desenhados em SVG no arquivo icones.js: ficam nítidos em qualquer tamanho
+  e mudam de cor sozinho junto com o tema.
+  - O seletor de capa do item (📦 🖊️ 📚 …) também usa esses ícones; o emoji
+    continua salvo no item, então nada do catálogo antigo se perde.
+  - Emoji escrito à mão que ainda não tem desenho continua saindo como emoji.
+  - Para acrescentar um ícone novo: desenhe um <symbol> em icones.js
+    (viewBox 0 0 24 24, traço em currentColor) e registre o emoji em ICONES.
+  - teste-icones.html é a galeria de prévia dos desenhos (56px · 24px · 14px):
+    abra pelo servidor (localhost:8131) para conferir ou criar ícones novos.
+
+
+
+PHOEBE BRIDGERS · Lost Weekend
+  the-outside.mp3
+  lost-boys.mp3
+  kill-me.mp3
+  the-governors-waltz.mp3
+  bobby.mp3
+  lost-weekend.mp3
+  haunted.mp3
+  panorama.mp3
+  still-standing.mp3
+  liberty-tree.mp3
+  never-going-back.mp3
+  other-plans.mp3
+  lost-parade.mp3
+  i-cant-wait.mp3
+  as-above.mp3
+  lost-weekend-reprise.mp3
+
+PHOEBE BRIDGERS · Punisher (2020) — tema Punisher (11 faixas, todas com karaokê)
+  dvd-menu.mp3            (instrumental — sem letra)
+  garden-song.mp3
+  kyoto.mp3
+  punisher.mp3
+  halloween.mp3
+  chinese-satellite.mp3
+  moon-song.mp3
+  savior-complex.mp3
+  icu.mp3
+  graceland-too.mp3
+  i-know-the-end.mp3
+  Cada faixa tem o seu arquivo .lrc ao lado do .mp3 (letras sincronizadas,
+  vindas da LRCLIB — nenhuma letra inventada). DVD Menu é instrumental e
+  mostra "♪ Faixa instrumental, sem letra."
+
+OLIVIA RODRIGO · you seem pretty sad for a girl so in love
+  drop-dead.mp3
+  stupid-song.mp3
+  honeybee.mp3
+  maggots-for-brains.mp3
+  u-me-3.mp3
+  my-way.mp3
+  purple.mp3
+  the-cure.mp3
+  begged.mp3
+  whats-wrong-with-me.mp3
+  less.mp3
+  expectations.mp3
+  cigarette-smoke.mp3
+
+CYBERPUNK EDGERUNNERS
+  this-fffire.mp3
+  let-you-down.mp3
+  friday-night-fire-fight.mp3
+  whos-ready-for-tomorrow.mp3
+  girl-on-fire.mp3
+  like-a-miracle.mp3
+  run-to-the-edge.mp3
+  adam-smasher.mp3
+  i-really-want-to-stay-at-your-house.mp3

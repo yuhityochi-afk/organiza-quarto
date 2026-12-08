@@ -1,0 +1,119 @@
+PASTA DE MÚSICAS DO ORGANIZA QUARTO
+
+Coloque aqui os seus arquivos de áudio, com EXATAMENTE estes nomes
+(também funcionam .m4a, .ogg e .wav no lugar de .mp3).
+
+Com a música tocando, a cena só muda quando a faixa terminar.
+Atalho: tecla P toca/pausa.
+
+KARAOKÊ (letra no canto esquerdo)
+  Para cada música, coloque ao lado do áudio um arquivo de letra com o MESMO nome:
+    lost-boys.mp3  +  lost-boys.lrc
+  O programa não traz letras; use as suas (.lrc é o formato padrão de letra sincronizada).
+  Formato do .lrc, uma linha por verso, com o tempo em que ele começa:
+    [00:12.50] texto do verso
+    [00:17.00] texto do próximo verso
+  - Se a letra aparecer adiantada ou atrasada, use os botões − e + no painel (meio segundo cada).
+  - Um .lrc sem tempos, ou um .txt, também funciona: a letra rola sozinha durante a música.
+  - Tecla L mostra/oculta o painel.
+
+SINCRONIZAR A LETRA (quando os tempos do .lrc estiverem fora)
+  1. Toque a música e clique em "Sincronizar" no painel da letra (a música volta ao início).
+  2. Aperte ESPAÇO no instante em que cada verso começa. Backspace volta um verso, Esc cancela.
+     O botão 1× deixa a música em 0,75× para marcar com mais precisão.
+  3. Ao marcar o último verso, os tempos ficam salvos neste navegador.
+  4. Para guardar de vez, clique em ⬇ .lrc e substitua o arquivo da pasta musicas pelo baixado.
+     "↺ Original" descarta a sincronização salva e volta aos tempos do arquivo.
+
+
+PLANTA INTERATIVA (aba Espaços & sugestões)
+  No topo da aba tem a planta do quarto em estilo de desenho de arquitetura:
+  parede em traço dupla, porta com arco de abertura, janelas, eixos A-B-C/1-2-3,
+  cotas de dimensão, escala gráfica, seta do norte e carimbo com a data.
+  - Arraste cada etiqueta para posicioná-la (a posição fica salva).
+  - Clique numa etiqueta para ver o que tem dentro, com "Editar" e "Ver na lista".
+  - "↺ Recolocar em grade" devolve tudo para a grade organizada.
+  - Espaços novos aparecem numa faixa embaixo até você arrastá-los.
+  - "⚙️ Customizar" abre o painel para ajustar a planta ao seu quarto de verdade:
+      · comprimento e largura em metros (mudam as cotas, o formato do desenho
+        e a escala gráfica);
+      · em qual parede fica a porta e onde (use o deslizador);
+      · janelas: parede e posição de cada uma, com "＋ Janela" e "✕" para remover;
+      · etiquetas: rotação dos nomes (0° / 90° / 270°) e tamanho — aplica a
+        todas de uma vez e vira o padrão dos espaços novos.
+    Tudo é salvo automaticamente.
+  - Clique numa etiqueta para abrir o detalhe dela e ajustar só aquela:
+      · "↻ Girar" gira o nome (0° → 90° → 270° → 0°) — ou clique no ↻
+        flutuante que aparece acima/abaixo da etiqueta selecionada;
+      · "Tam." é o deslizador de tamanho daquela etiqueta (60% a 160%);
+      · "↺" devolve a etiqueta ao padrão global (só aparece se você mudou algo).
+    Ao clicar na etiqueta, a página rola sozinha até o painel de detalhes.
+
+
+
+PHOEBE BRIDGERS · Lost Weekend
+  the-outside.mp3
+  lost-boys.mp3
+  kill-me.mp3
+  the-governors-waltz.mp3
+  bobby.mp3
+  lost-weekend.mp3
+  haunted.mp3
+  panorama.mp3
+  still-standing.mp3
+  liberty-tree.mp3
+  never-going-back.mp3
+  other-plans.mp3
+  lost-parade.mp3
+  i-cant-wait.mp3
+  as-above.mp3
+  lost-weekend-reprise.mp3
+
+OLIVIA RODRIGO · you seem pretty sad for a girl so in love
+  drop-dead.mp3
+  stupid-song.mp3
+  honeybee.mp3
+  maggots-for-brains.mp3
+  u-me-3.mp3
+  my-way.mp3
+  purple.mp3
+  the-cure.mp3
+  begged.mp3
+  whats-wrong-with-me.mp3
+  less.mp3
+  expectations.mp3
+  cigarette-smoke.mp3
+
+CYBERPUNK EDGERUNNERS
+  this-fffire.mp3
+  let-you-down.mp3
+  friday-night-fire-fight.mp3
+  whos-ready-for-tomorrow.mp3
+  girl-on-fire.mp3
+  like-a-miracle.mp3
+  run-to-the-edge.mp3
+  adam-smasher.mp3
+  i-really-want-to-stay-at-your-house.mp3
+
+PHOEBE BRIDGERS · Punisher (2020)
+  dvd-menu.mp3
+  garden-song.mp3
+  kyoto.mp3
+  punisher.mp3
+  halloween.mp3
+  chinese-satellite.mp3
+  moon-song.mp3
+  savior-complex.mp3
+  icu.mp3
+  graceland-too.mp3
+  i-know-the-end.mp3
+
+INTEGRIDADE DOS ITENS (vida estilo jogo)
+  Na aba Item, cada item tem uma barra de vida de 0 a 100 (slider, -10 e +10),
+  um estado (Bom estado · Precisa de conserto · Já consertado · Sem conserto)
+  e uma anotação do que está danificado.
+  - "Consertar agora" restaura a vida para 100 e soma 1 ao contador de consertos
+    (com data do último). Dá para desfazer pelo aviso.
+  - "Sem conserto" zera a vida; escolher outro estado revive o item.
+  - A galeria mostra uma mini barra em cada cartão, filtro "Integridade" e a
+    ordenação "Integridade: pior primeiro"; a visão geral mostra a vida média.

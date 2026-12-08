@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Teste de ícones · Organiza Quarto</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 26px;
+    background: #101216; color: #e8e6e1;
+    font-family: system-ui, sans-serif;
+  }
+  h1 { font-size: 15px; letter-spacing: .12em; text-transform: uppercase; opacity: .6; margin: 0 0 20px; }
+  .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 14px; }
+  .cel {
+    background: #171a20; border: 1px solid #2a2f38; border-radius: 10px;
+    padding: 16px 8px 12px; text-align: center;
+  }
+  .grande { color: #e8b872; }
+  .grande .ic { width: 56px; height: 56px; stroke-width: 1.5; }
+  .medio  { color: #7fd1c1; margin-top: 12px; }
+  .medio .ic { width: 24px; height: 24px; }
+  .pequeno { color: #c7a3ff; margin-top: 10px; }
+  .pequeno .ic { width: 14px; height: 14px; stroke-width: 2.2; }
+  .nome { display: block; margin-top: 10px; font-size: 11px; opacity: .65; }
+  .emo { font-size: 20px; }
+  /* cópia do .ic do style.css */
+  .ic {
+    display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -.22em;
+    fill: none; stroke: currentColor; stroke-width: 1.8;
+    stroke-linecap: round; stroke-linejoin: round; flex: none;
+  }
+</style>
+</head>
+<body>
+  <h1>Ícones dos itens — 56px · 24px · 14px</h1>
+  <div class="grade" id="grade"></div>
+  <script src="icones.js"></script>
+  <script>
+    const ordem = ['📦','🖊️','📚','🖼️','💡','🧸','🎮','👟','👕','🔑','🎒','🕯️','📱','⌚','🧢','☕','🛠️'];
+    document.getElementById('grade').innerHTML = ordem.map(ch => {
+      const m = iconeDe(ch);
+      return `<div class="cel">
+        <div class="grande">${iconeHTML(ch)}</div>
+        <div class="medio">${iconeHTML(ch)}</div>
+        <div class="pequeno">${iconeHTML(ch)}</div>
+        <span class="nome">${m ? m.nome : '?'} <span class="emo">${ch}</span></span>
+      </div>`;
+    }).join('');
+  </script>
+</body>
+</html>
