@@ -17,7 +17,6 @@ ONDE ESTÃO NO PROJETO
   declarações: fontes.css (ligado no index.html antes do style.css)
   uso:        cada tema usa as fontes via variáveis --font-body,
               --font-ui e --font-display no temas.css.
-
 --------------------------------------------------------------------
 1. TEMA STEAMPUNK (latão, couro, tipos vitorianos)
 --------------------------------------------------------------------
@@ -67,6 +66,13 @@ ONDE ESTÃO NO PROJETO
     https://fonts.google.com/specimen/Share+Tech+Mono
 
 --------------------------------------------------------------------
+5. TEMA PUNISHER (Phoebe Bridgers · Punisher, 2020)
+--------------------------------------------------------------------
+  Usa a mesma família do tema Phoebe (mesmo artista, mesmo grupo
+  de álbuns no seletor de tema):
+    display: Cormorant Garamond · corpo: Nunito · interface: Quicksand
+
+--------------------------------------------------------------------
 LICENÇA
 --------------------------------------------------------------------
 Todas são licenças livres (SIL Open Font License / Apache),
@@ -80,6 +86,7 @@ RESUMO RÁPIDO (11 famílias / 15 arquivos)
   Phoebe:      Cormorant Garamond · Nunito · Quicksand
   Olivia:      Poppins · Inter
   Edgerunners: Chakra Petch · Rajdhani · Share Tech Mono
+  Punisher:    Cormorant Garamond · Nunito · Quicksand (mesmo do Phoebe)
 
 Troque de tema no app (botão "Tema") para ver a diferença na hora.
 ====================================================================

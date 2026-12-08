@@ -51,14 +51,15 @@ PLANTA INTERATIVA (aba Espaços & sugestões)
 
 
 FONTES TEMÁTICAS (uma cara diferente para cada tema)
-  Cada tema do app (Steampunk, Phoebe, Olivia, Edgerunners) tem as suas
-  próprias fontes de títulos, textos e botões — e elas já vêm DENTRO
-  DO PROJETO (pasta fonts\ + fontes.css): não é preciso instalar nada.
+  Cada tema do app (Steampunk, Phoebe, Olivia, Edgerunners, Punisher) tem
+  as suas próprias fontes de títulos, textos e botões — e elas já vêm
+  DENTRO DO PROJETO (pasta fonts\ + fontes.css): não é preciso instalar nada.
   Resumo:
       Steampunk:   Cinzel · EB Garamond · IBM Plex Mono
       Phoebe:      Cormorant Garamond · Nunito · Quicksand
       Olivia:      Poppins · Inter
       Edgerunners: Chakra Petch · Rajdhani · Share Tech Mono
+      Punisher:    Cormorant Garamond · Nunito · Quicksand
   Os nomes, links de download e licença estão em FONTES-TEMATICAS.txt.
 
 
@@ -135,3 +136,29 @@ CYBERPUNK EDGERUNNERS
   run-to-the-edge.mp3
   adam-smasher.mp3
   i-really-want-to-stay-at-your-house.mp3
+
+
+SITE NO GITHUB PAGES
+  Endereço: https://yuhityochi-afk.github.io/organiza-quarto/
+  Repositório: https://github.com/yuhityochi-afk/organiza-quarto
+  - O catálogo, a planta interativa, os ícones SVG, as fontes temáticas e o
+    karaokê funcionam normalmente por lá: os .mp3 e .lrc são servidos pelo
+    GitHub (o áudio usa faixa parcial, então dá para pular na música).
+  - Cada navegador tem o seu próprio catálogo (IndexedDB): quem abre o site
+    começa com os itens de exemplo e pode exportar/importar pelo botão
+    EXPORTAR/IMPORTAR do topo.
+  - A página principal é index.html (renomeada de site-organiza-quarto.html).
+  - NÃO publicado de propósito: musicas.rar (144 MB, acima do limite do
+    GitHub) e fotos-recebidas/ (fotos suas). O .gitignore cuida disso.
+  - Envio de fotos pelo celular só funciona pelo servidor local
+    (iniciar-organiza-quarto.bat): no site público o botão 📷 explica isso.
+
+  PARA ATUALIZAR O SITE (a partir desta pasta):
+    git add -A
+    git commit -m "descricao da mudanca"
+    git push
+  O GitHub Pages reconstrói sozinho em ~1 minuto.
+
+  OBSERVAÇÃO: a pasta fonts/ tem as 16 fontes embutidas e o fontes.css
+  declara todas elas; cada tema usa a sua família via --font-body,
+  --font-ui e --font-display no temas.css.
