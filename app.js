@@ -139,6 +139,9 @@ function serialize() {
    ---------------------------------------------------------- */
 let saveTimer = null;
 let savedTimer = null;
+/* true só depois do init() terminar: evita gravar um catálogo
+   vazio por cima dos dados quando a aba abre em segundo plano */
+let initPronto = false;
 
 function flashSaved() {
   const el = document.getElementById('saveStatus');
@@ -155,6 +158,7 @@ function scheduleSave() {
 }
 
 function flushSave() {
+  if (!initPronto) return;    /* ainda carregando: nada a gravar ainda */
   if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; save(); }
   try {
     localStorage.setItem(STORAGE_KEY + ':espelho', JSON.stringify(serialize()));
@@ -1754,6 +1758,161 @@ function importData(file) {
 }
 
 /* ==========================================================
+   Sincronizar com o GitHub
+   Mesmo esquema da lista de desejos: um repositório PRIVADO +
+   token PAT, guardando os dados num JSON via API de Conteúdo
+   do GitHub. Configure uma vez por aparelho e use Enviar /
+   Baixar para manter o computador e o celular iguais.
+   ========================================================== */
+const SYNC_KEY = 'organiza-quarto:sync';
+
+/* base64 seguro para UTF-8 e payloads grandes (fotos viram base64) */
+function syncB64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  const passo = 0x8000;
+  for (let i = 0; i < bytes.length; i += passo) {
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + passo));
+  }
+  return btoa(bin);
+}
+function syncUnb64(b64) {
+  const bin = atob(String(b64).replace(/\s/g, ''));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+function syncCfg() { try { return JSON.parse(localStorage.getItem(SYNC_KEY)) || {}; } catch (e) { return {}; } }
+function syncGravarCfg(c) { try { localStorage.setItem(SYNC_KEY, JSON.stringify(c)); } catch (e) {} }
+function syncCampo(id) { const el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; }
+function syncCampos() {
+  return { repo: syncCampo('syncRepo'), path: syncCampo('syncPath') || 'dados.json', token: syncCampo('syncToken') };
+}
+function syncSalvarCfg() { const c = syncCampos(); syncGravarCfg(c); return c; }
+function syncCarregarCfg() {
+  const c = syncCfg();
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+  set('syncRepo', c.repo || 'yuhityochi-afk/dados-organiza-quarto');
+  set('syncPath', c.path || 'dados.json');
+  set('syncToken', c.token || '');
+  syncStatus(c.ultimo ? 'Última sincronização neste aparelho: ' + c.ultimo
+                     : 'Ainda não sincronizado neste aparelho.', '');
+}
+function syncStatus(txt, tipo) {
+  const el = document.getElementById('syncStatus');
+  if (!el) return;
+  el.className = 'sync-status' + (tipo ? ' ' + tipo : '');
+  el.textContent = txt;
+}
+function syncHora() { return new Date().toLocaleString('pt-BR'); }
+function syncUrl(c) {
+  return 'https://api.github.com/repos/' + c.repo + '/contents/' +
+    c.path.split('/').map(encodeURIComponent).join('/');
+}
+function syncHdr(c) {
+  return {
+    'Authorization': 'Bearer ' + c.token,
+    'Accept': 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28'
+  };
+}
+function syncMarcar(c) { c.ultimo = syncHora(); syncGravarCfg(c); }
+
+/* o que vai no arquivo: tudo o que o app persiste + o tema visual */
+function syncPayload() {
+  const d = serialize();
+  d.atualizadoEm = Date.now();
+  d.tema = getSavedTheme() || '';
+  return d;
+}
+
+async function syncEnviar() {
+  const c = syncSalvarCfg();
+  if (!c.repo || !c.token) { syncStatus('Preencha o repositório e o token.', 'err'); return; }
+  syncStatus('Enviando dados para o GitHub…', 'load');
+  try {
+    await save();
+    const json = JSON.stringify(syncPayload(), null, 2);
+    if (json.length > 60 * 1024 * 1024) {
+      syncStatus('Dados grandes demais (' + Math.round(json.length / 1048576) +
+        ' MB) para o GitHub. Remova algumas fotos do catálogo e tente de novo.', 'err');
+      return;
+    }
+    const conteudo = syncB64(json);
+    let sha;
+    const r0 = await fetch(syncUrl(c), { headers: syncHdr(c) });
+    if (r0.ok) sha = (await r0.json()).sha;
+    else if (r0.status !== 404) throw new Error('GitHub respondeu ' + r0.status);
+    const r1 = await fetch(syncUrl(c), {
+      method: 'PUT', headers: syncHdr(c),
+      body: JSON.stringify({ message: 'sync — ' + syncHora(), content: conteudo, sha: sha })
+    });
+    if (!r1.ok) {
+      let m = ''; try { m = (await r1.json()).message || ''; } catch (e) {}
+      throw new Error(m || ('GitHub respondeu ' + r1.status));
+    }
+    syncMarcar(c);
+    syncStatus('✅ Enviado — os outros aparelhos já podem baixar.', 'ok');
+    toast('Dados enviados ao GitHub ☁');
+  } catch (e) {
+    syncStatus('⚠️ Falha ao enviar: ' + e.message, 'err');
+  }
+}
+
+async function syncBaixar() {
+  const c = syncSalvarCfg();
+  if (!c.repo || !c.token) { syncStatus('Preencha o repositório e o token.', 'err'); return; }
+  syncStatus('Baixando dados do GitHub…', 'load');
+  try {
+    const r = await fetch(syncUrl(c), { headers: syncHdr(c) });
+    if (r.status === 404) {
+      syncStatus('Ainda não existe arquivo no repositório — toque em “⬆ Enviar” primeiro.', 'err');
+      return;
+    }
+    if (!r.ok) {
+      let m = ''; try { m = (await r.json()).message || ''; } catch (e) {}
+      throw new Error(m || ('GitHub respondeu ' + r.status));
+    }
+    const j = await r.json();
+    const dados = JSON.parse(syncUnb64(String(j.content || '').replace(/\n/g, '')));
+    if (!dados || !Array.isArray(dados.items)) throw new Error('formato do arquivo inválido');
+
+    /* proteção contra baixar por cima de dados mais novos aqui */
+    const meuAgora = Date.parse(serialize().savedAt || '') || 0;
+    const remoto = Number(dados.atualizadoEm || Date.parse(dados.savedAt || '') || 0);
+    if (remoto && meuAgora && remoto < meuAgora &&
+        !confirm('Este aparelho tem dados mais recentes que o GitHub. Substituir pelos do GitHub mesmo assim?')) {
+      syncStatus('Download cancelado — seus dados locais foram mantidos.', '');
+      return;
+    }
+
+    state.items = dados.items;
+    state.items.forEach(normHealth);
+    state.items.forEach(migrExposicao);
+    state.spaces = Array.isArray(dados.spaces) ? dados.spaces : [];
+    if (dados.plan) mergePlan(dados.plan);
+    state.selectedId = state.items[0] ? state.items[0].id : null;
+
+    /* tema visual junto com os dados (só aplica se o remoto tiver um) */
+    if (typeof dados.tema === 'string' && dados.tema) {
+      try { localStorage.setItem(THEME_KEY, dados.tema); } catch (e) {}
+      applyTheme(dados.tema === 'padrao' ? '' : dados.tema);
+      hideThemeSplash();
+    }
+
+    await save();
+    renderAll();
+    switchTab('overview');
+    syncMarcar(c);
+    syncStatus('✅ Baixado — este aparelho está com os dados do GitHub.', 'ok');
+    toast('Dados baixados do GitHub ☁');
+  } catch (e) {
+    syncStatus('⚠️ Falha ao baixar: ' + e.message, 'err');
+  }
+}
+
+/* ==========================================================
    Dados iniciais de exemplo
    ========================================================== */
 function seed() {
@@ -2013,6 +2172,14 @@ function bindStatic() {
     if (file) importData(file);
     e.target.value = '';
   });
+
+  /* sincronizar com o GitHub */
+  const syncForm = document.getElementById('syncForm');
+  if (syncForm) syncForm.addEventListener('submit', e => e.preventDefault());
+  const sEnv = document.getElementById('syncEnviar');
+  if (sEnv) sEnv.addEventListener('click', syncEnviar);
+  const sBai = document.getElementById('syncBaixar');
+  if (sBai) sBai.addEventListener('click', syncBaixar);
 
   /* foto de ângulo */
   document.getElementById('photoInput').addEventListener('change', e => {
@@ -2368,6 +2535,11 @@ document.addEventListener('click', e => {
     case 'import':
       document.getElementById('importFile').click();
       break;
+
+    case 'sync':
+      openModal('syncModal');
+      syncCarregarCfg();
+      break;
   }
 });
 
@@ -2422,6 +2594,7 @@ document.addEventListener('keydown', e => {
     seed();
     await save();
   }
+  initPronto = true;
   state.selectedId = state.items[0] ? state.items[0].id : null;
 
   // tema: mostra a escolha na primeira visita (ou se fechou sem escolher)

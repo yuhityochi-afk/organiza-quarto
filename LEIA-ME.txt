@@ -162,3 +162,21 @@ SITE NO GITHUB PAGES
   OBSERVAÇÃO: a pasta fonts/ tem as 16 fontes embutidas e o fontes.css
   declara todas elas; cada tema usa a sua família via --font-body,
   --font-ui e --font-display no temas.css.
+
+
+SINCRONIZAR COM O GITHUB (botão ☁ SYNC, no topo)
+  Mesmo esquema da lista de desejos: os dados viram um arquivo JSON dentro
+  de um repositório PRIVADO e o navegador fala com a API do GitHub, para o
+  computador e o celular ficarem com o mesmo catálogo.
+  - Repositório padrão: yuhityochi-afk/dados-organiza-quarto (privado, já
+    criado para isso). Dados de quarto não ficam públicos.
+  - Configure uma vez por aparelho: repositório, arquivo (dados.json) e um
+    token PAT com escopo repo — github.com/settings/tokens. O token fica
+    guardado só naquele aparelho (localStorage), nunca no site.
+  - ENVIAR grava itens, espaços, planta e tema visual. BAIXAR traz tudo de
+    volta; se o GitHub estiver mais antigo que os dados daqui, ele pede
+    confirmação antes de substituir.
+  - Funciona também no site público: só depende do navegador e do token.
+  - Envio de fotos do celular continua sendo só pelo servidor local.
+  - Se o catálogo (com fotos) ficar grande demais para o GitHub, o app
+    avisa antes de tentar, em vez de falhar no meio.

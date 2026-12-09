@@ -40,6 +40,7 @@
     <button class="btn ghost sm" data-action="theme-open" title="Trocar o tema visual">🎨 Tema</button>
     <button class="btn ghost sm" data-action="export" title="Salvar cópia dos dados em um arquivo">Exportar</button>
     <button class="btn ghost sm" data-action="import" title="Restaurar dados de um arquivo">Importar</button>
+    <button class="btn ghost sm" data-action="sync" title="Sincronizar dados com o GitHub (celular × computador)">☁ Sync</button>
     <input type="file" id="importFile" accept="application/json,.json" hidden>
   </div>
 </header>
@@ -274,6 +275,40 @@
         <button class="btn ghost" data-close="phoneModal">Fechar</button>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- ============ MODAL: SINCRONIZAR COM O GITHUB ============ -->
+<div class="backdrop" id="syncModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+    <div class="modal-head">
+      <h2 id="syncModalTitle">☁ Sincronizar com o GitHub</h2>
+      <button class="icon-btn" data-close="syncModal" aria-label="Fechar">✕</button>
+    </div>
+    <form id="syncForm" class="modal-body">
+      <p class="sync-lead">Os dados (itens, espaços, planta e fotos) ficam num arquivo JSON dentro de um repositório <b>privado</b> — configure uma vez por aparelho e use <b>Enviar</b> / <b>Baixar</b> para manter o computador e o celular com o mesmo catálogo.</p>
+
+      <label class="lbl" for="syncRepo">Repositório (proprietário/nome)</label>
+      <input class="input" id="syncRepo" placeholder="yuhityochi-afk/dados-organiza-quarto" value="yuhityochi-afk/dados-organiza-quarto" autocomplete="off" spellcheck="false">
+
+      <label class="lbl" for="syncPath">Arquivo</label>
+      <input class="input" id="syncPath" placeholder="dados.json" value="dados.json" autocomplete="off" spellcheck="false">
+
+      <label class="lbl" for="syncToken">Token de acesso (PAT)</label>
+      <input class="input" type="password" id="syncToken" autocomplete="off" spellcheck="false" placeholder="ghp_… ou github_pat_…">
+      <small class="sync-help">Crie em <a href="https://github.com/settings/tokens/new?scopes=repo&description=Organiza+Quarto" target="_blank" rel="noopener">github.com/settings/tokens</a> com o escopo <b>repo</b>. Guarde o token só neste aparelho.</small>
+
+      <div class="sync-actions">
+        <button class="btn primary" type="button" id="syncEnviar">⬆ Enviar</button>
+        <button class="btn" type="button" id="syncBaixar">⬇ Baixar</button>
+      </div>
+
+      <div class="sync-status" id="syncStatus" aria-live="polite">Configure uma vez e use os botões para trocar os dados entre os aparelhos.</div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" data-close="syncModal">Fechar</button>
+      </div>
+    </form>
   </div>
 </div>
 
