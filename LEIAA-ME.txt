@@ -108,6 +108,22 @@ PHOEBE BRIDGERS · Punisher (2020)
   graceland-too.mp3
   i-know-the-end.mp3
 
+CÍCERO · Canções de Apartamento (2011)
+  tempo-de-pipa.mp3
+  vagalumes-cegos.mp3
+  cecilia-e-os-baloes.mp3
+  joao-e-o-pe-de-feijao.mp3
+  ensaio-sobre-ela.mp3
+  acucar-ou-adocante.mp3
+  eu-nao-tenho-um-barco-disse-a-arvore.mp3
+  laia-laia.mp3
+  pelo-interfone.mp3
+  ponto-cego.mp3
+  Os .lrc deste álbum têm tempos ESTIMADOS (distribuição proporcional
+  aos versos, com intro e pausas; durações medidas com ffprobe). Se a
+  letra sair adiantada ou atrasada, use Sincronizar no painel da letra
+  e baixe o .lrc ajustado (⬇ .lrc) por cima do arquivo.
+
 INTEGRIDADE DOS ITENS (vida estilo jogo)
   Na aba Item, cada item tem uma barra de vida de 0 a 100 (slider, -10 e +10),
   um estado (Bom estado · Precisa de conserto · Já consertado · Sem conserto)
