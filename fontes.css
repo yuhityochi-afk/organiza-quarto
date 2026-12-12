@@ -5,7 +5,8 @@
    mesmo sem as fontes instaladas no Windows.
    ========================================================== */
 
-/* ---------- Steampunk ---------- */
+/* ---------- Apartamento (Cícero) — EB Garamond em uso;
+     Cinzel e IBM Plex Mono ficam embutidas, mas sem tema que use ---------- */
 @font-face {
   font-family: "Cinzel";
   src: url("fonts/Cinzel.ttf") format("truetype");

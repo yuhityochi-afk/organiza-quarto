@@ -25,39 +25,60 @@
   const T = (g, t, m, sn, d, r, h, s) => ({ g, t, m, sn, d, r, h, s });
 
   const SETS = {
-    steampunk: {
-      label: 'Steampunk · cinco cenas de oficina e céu', num: false, kind: 'ato', music: false,
+    apartamento: {
+      label: 'Cícero · Canções de Apartamento (2011) · dez cenas de quarto e luz', num: true, kind: 'faixa', music: false,
       tracks: [
-        T('Atos', 'A oficina do relojoeiro', 'Latão, couro e engrenagens', 'Bancada à luz de lampião',
-          'Engrenagens de tamanhos diferentes giram em sentidos opostos enquanto o vapor sobe e brasas pulam do forno.',
-          'Imagem de relojoaria vitoriana', 'certeza',
-          { sky: ['#2a1a0c', '#4a2c14', '#8a5a28'], orb: [.78, .3, .07, '#ffcf7a'], layers: [['works', '#150e08', .8, .22, .2]],
-            props: [['gear', .66, .4, .2, '#b8863f', 1], ['gear', .8, .62, .12, '#8a6230', -1.6], ['gear', .9, .36, .15, '#a67a38', -1]],
-            fx: [['steam', 12, '#e8d2b0'], ['embers', 26, '#ffb25a']], acc: '#e8b872' }),
-        T('Atos', 'Dirigível ao entardecer', 'Telhados e céu cor de cobre', 'Dois dirigíveis cruzam o pôr do sol',
-          'Um dirigível grande e outro distante atravessam o céu alaranjado, passando sobre os telhados da cidade.',
-          'Referência: dirigíveis de Castelo no Céu (Miyazaki)', 'provavel',
-          { sky: ['#3a2a3a', '#a8664a', '#f0b070'], orb: [.2, .64, .1, '#ffe0a0'], layers: [['roofs', '#2a1a14', .9, .16, .1]],
-            props: [['airship', 0, .3, .17, '#6b4a30', .03], ['airship', 0, .17, .09, '#4a3222', .018]],
-            fx: [['dust', 30, '#ffd9a0']], acc: '#f0b45c' }),
-        T('Atos', 'Estação de trem a vapor', 'Chuva, lampiões e um relógio gigante', 'Plataforma debaixo da chuva',
-          'Chuva fina cai sobre os telhados da estação; dois lampiões acesos e um grande relógio marcando o tempo.',
-          'Referência: a estação e os relógios de Hugo (2011)', 'provavel',
-          { sky: ['#10161c', '#1d2a30', '#3a4a4a'], layers: [['roofs', '#0a0d10', .86, .14, 0]],
-            props: [['lamp', .66, .86, .34, '#ffd27a'], ['lamp', .9, .86, .3, '#ffd27a'], ['clock', .78, .3, .13, '#cfa45e']],
-            fx: [['rain', 90, '#9db8c0'], ['steam', 8, '#c8d4d4']], acc: '#cfa45e' }),
-        T('Atos', 'Fábrica de engrenagens', 'Fornalha, fuligem e faíscas', 'Turno da noite na fornalha',
-          'A fornalha brilha atrás das chaminés, soltando brasas enquanto as engrenagens maiores não param.',
-          'Imagem de fábrica da era do vapor', 'certeza',
-          { sky: ['#1a0c08', '#3c1c10', '#7a3418'], orb: [.5, .6, .2, '#ff7a2a'], layers: [['works', '#0c0605', .84, .26, .12]],
-            props: [['gear', .7, .5, .16, '#7a5a2a', 1.2], ['gear', .88, .42, .2, '#8a6230', -1]],
-            fx: [['embers', 60, '#ff9a40'], ['smoke', 10, '#40302a']], acc: '#ff9a40' }),
-        T('Atos', 'Observatório de latão', 'Luneta, lua e céu estrelado', 'Cúpula aberta para as estrelas',
-          'A luneta aponta para uma lua fria; vaga-lumes passam pela cúpula e uma engrenagem gira devagar.',
-          'Imagem de observatório vitoriano', 'guardar',
-          { sky: ['#0a0e1a', '#16223a', '#2a3a52'], orb: [.72, .28, .06, '#f3e3c8', 'moon'], layers: [['hills', '#0b0f18', .86, .1, .02]],
-            props: [['scope', .66, .84, .36, '#b8863f'], ['gear', .88, .74, .1, '#8a6230', .6]],
-            fx: [['stars', 120, '#f3e3c8'], ['fireflies', 10, '#f0d890']], acc: '#d8c490' })
+        T('Lado A', 'Tempo de Pipa', 'Faixa 1 · 3:42', 'Pipa subindo sobre os telhados',
+          'Uma pipa vermelha sobe num céu azul de tarde, com nuvens passando por cima dos telhados do bairro.',
+          'Álbum gravado no apartamento do Cícero (2011)', 'certeza',
+          { sky: ['#7fb2e0', '#a8cef0', '#e6f2fb'], orb: [.3, .2, .07, '#fff3c4'], layers: [['clouds', '#ffffff', .3, .1, .5], ['roofs', '#8a6a4d', .9, .16, .05]],
+            props: [['kite', .68, .3, .14, '#c9452e'], ['house', .26, .9, .14, '#7a5138']], fx: [['dust', 20, '#ffe9c0']], acc: '#c9452e' }),
+        T('Lado A', 'Vagalumes Cegos', 'Faixa 2 · 3:21', 'Vaga-lumes no fim da tarde',
+          'O céu esquenta de roxo a laranja enquanto vaga-lumes acendem perto de uma árvore na penumbra.',
+          'Álbum gravado no apartamento do Cícero (2011)', 'provavel',
+          { sky: ['#2c2440', '#7a4a52', '#e8a06a'], orb: [.7, .24, .05, '#f6ecd8', 'moon'], layers: [['hills', '#1e2a1c', .78, .08, .02]],
+            props: [['tree', .3, .84, .34, '#16241a']], fx: [['fireflies', 30, '#ffe07a']], acc: '#ffe07a' }),
+        T('Lado A', 'Cecília e os Balões', 'Faixa 3 · 2:39', 'Balões soltos no céu claro',
+          'Três balões coloridos flutuam num céu azul claro, subindo devagar entre as nuvens.',
+          'Álbum gravado no apartamento do Cícero (2011)', 'guardar',
+          { sky: ['#9ed0f0', '#c8e6f8', '#f2f8fd'], layers: [['clouds', '#ffffff', .34, .1, .4]],
+            props: [['balloon', .66, .34, .1, '#d95a3a'], ['balloon', .8, .5, .07, '#6f9463'], ['balloon', .55, .62, .05, '#e8a83a']],
+            fx: [['confetti', 16, '#d95a3a']], acc: '#d95a3a' }),
+        T('Lado A', 'João e o Pé de Feijão', 'Faixa 4 · 3:32', 'O feijão que cresceu até as nuvens',
+          'Uma planta gigante sobe do chão até as nuvens da manhã, ao lado de uma casinha de janela acesa.',
+          'Álbum gravado no apartamento do Cícero (2011)', 'provavel',
+          { sky: ['#f8d9a8', '#fdeecf', '#fff8e8'], layers: [['clouds', '#ffffff', .3, .12, .3], ['hills', '#a8c48a', .84, .07, .02]],
+            props: [['tree', .62, .88, .58, '#4e7a3e'], ['house', .26, .88, .15, '#8a5a3a']], fx: [['dust', 20, '#ffe9c0']], acc: '#6f9463' }),
+        T('Lado A', 'Ensaio Sobre Ela', 'Faixa 5 · 3:58', 'Ensaio à luz de um abajur',
+          'Duas silhuetas ensaiam num quarto escuro, iluminadas por um abajur enquanto notas musicais flutuam.',
+          'Álbum gravado no apartamento do Cícero (2011)', 'certeza',
+          { sky: ['#141020', '#2a1c34', '#4a2c44'], layers: [['roofs', '#0e0b16', .9, .14, 0]],
+            props: [['lamp', .7, .86, .36, '#ffd9a0'], ['figs', .3, .86, .1, '#0a0810', 2]], fx: [['notes', 24, '#ffd9a0']], acc: '#ffd9a0' }),
+        T('Lado B', 'Açúcar ou adoçante?', 'Faixa 6 · 4:15', 'Café da manhã na cozinha',
+          'Uma xícara fumegando sobre a mesa, com o relógio da parede marcando a manhã devagar.',
+          'Álbum gravado no apartamento do Cícero (2011)', 'guardar',
+          { sky: ['#f6e7cf', '#fdf3e2', '#fffaf2'], layers: [['roofs', '#c9b394', .9, .1, 0]],
+            props: [['cup', .64, .8, .14, '#c96a55'], ['clock', .3, .3, .08, '#8a6d3b']], fx: [['steam', 12, '#ffffff']], acc: '#8a6d3b' }),
+        T('Lado B', 'Eu não tenho um barco, disse a árvore', 'Faixa 7 · 3:27', 'A árvore de costa falante',
+          'Uma árvore verde fica na beira do mar azul, olhando as ondas passarem sem pressa.',
+          'Álbum gravado no apartamento do Cícero (2011)', 'guardar',
+          { sky: ['#8ec9f5', '#cde6f7', '#eef8ff'], layers: [['sea', '#2a6f9a', .66, .03, 1], ['hills', '#7fae7a', .8, .06, .02]],
+            props: [['tree', .26, .88, .46, '#3f6b34']], fx: [['dust', 16, '#eaf6ff']], acc: '#2a6f9a' }),
+        T('Lado B', 'Laiá laiá', 'Faixa 8 · 3:19', 'Samba na sala de baile',
+          'Dois pares giram sob um cone de luz quente, com notas musicais subindo pelo ar.',
+          'Álbum gravado no apartamento do Cícero (2011)', 'provavel',
+          { sky: ['#ffcf8a', '#ffe4b8', '#fff4de'], orb: [.5, .18, .09, '#ffdd88'],
+            props: [['waltz', .68, .86, .2, '#8a4a2a']], fx: [['notes', 28, '#d95a3a'], ['confetti', 14, '#e8a83a']], acc: '#d95a3a' }),
+        T('Lado B', 'Pelo Interfone', 'Faixa 9 · 3:57', 'Chuva na porta do prédio',
+          'É noite e chove: a porta deixa escapar uma luz quente enquanto a chuva bate na calçada.',
+          'Álbum gravado no apartamento do Cícero (2011)', 'provavel',
+          { sky: ['#10141f', '#1e2436', '#33304a'], layers: [['city', '#0a0c12', .84, .18, .05]],
+            props: [['door', .64, .88, .26, '#ffd9a0'], ['lamp', .9, .88, .3, '#ffd9a0']], fx: [['rain', 70, '#9db8c0']], acc: '#ffd9a0' }),
+        T('Lado B', 'Ponto Cego', 'Faixa 10 · 3:03', 'O holofote que não te encontra',
+          'Um feixe de luz varre a colina ao anoitecer e as estrelas aparecem enquanto ele passa.',
+          'Álbum gravado no apartamento do Cícero (2011)', 'certeza',
+          { sky: ['#1a1630', '#3a2450', '#7a4a6a'], layers: [['hills', '#120f1e', .78, .08, .02]],
+            props: [['search', .7, .92, .5, '#ffe0b0']], fx: [['stars', 80, '#f6ecd8']], acc: '#e8a06a' })
       ]
     },
 
@@ -613,7 +634,43 @@
       c.fillRect(x - w * .8, y - h * .55, w * 1.6, S.u * 2); },
     trail(c, S, p) { const y = p[2] * S.H, s = p[3] * S.H, x = ((S.t * .3) % 1.3 - .15) * S.W;
       for (let i = 7; i >= 1; i--) { c.globalAlpha = .5 / i; person(c, x - i * s * 1.2, y, s, i % 2 ? p[4] : '#00e5ff'); }
-      c.globalAlpha = 1; person(c, x, y, s, '#05030a'); c.strokeStyle = rgba(p[4], .8); c.lineWidth = Math.max(1, S.u); c.strokeRect(x - s * .38, y - s * 1.35, s * .76, s * 1.35); }
+      c.globalAlpha = 1; person(c, x, y, s, '#05030a'); c.strokeStyle = rgba(p[4], .8); c.lineWidth = Math.max(1, S.u); c.strokeRect(x - s * .38, y - s * 1.35, s * .76, s * 1.35); },
+    kite(c, S, p) { const { W, H } = S, s = p[3] * H, x = p[1] * W, y = p[2] * H, sway = Math.sin(S.t * .8 + p[1] * 7) * .18;
+      c.save(); c.translate(x, y); c.rotate(sway);
+      c.fillStyle = p[4];
+      c.beginPath(); c.moveTo(0, -s); c.lineTo(s * .72, 0); c.lineTo(0, s * 1.05); c.lineTo(-s * .72, 0); c.closePath(); c.fill();
+      c.fillStyle = 'rgba(255,255,255,.45)';
+      c.beginPath(); c.moveTo(0, -s); c.lineTo(s * .72, 0); c.lineTo(0, 0); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(0,0,0,.3)'; c.lineWidth = Math.max(1, s * .05);
+      c.beginPath(); c.moveTo(0, -s); c.lineTo(0, s * 1.05); c.moveTo(-s * .72, 0); c.lineTo(s * .72, 0); c.stroke();
+      c.strokeStyle = rgba(p[4], .85); c.lineWidth = Math.max(1, s * .05); c.lineCap = 'round';
+      c.beginPath(); c.moveTo(0, s * 1.05);
+      for (let i = 1; i <= 4; i++) c.lineTo(Math.sin(S.t * 1.2 + i) * s * .3, s * (1.05 + i * .45));
+      c.stroke(); c.lineCap = 'butt'; c.restore(); },
+    balloon(c, S, p) { const { W, H } = S, r = p[3] * H;
+      const x = p[1] * W + Math.sin(S.t * .5 + p[1] * 9) * S.u * 6, y = p[2] * H + Math.sin(S.t * .7 + p[1] * 5) * S.u * 8;
+      c.fillStyle = p[4];
+      c.beginPath(); c.ellipse(x, y, r * .82, r, 0, 0, TAU); c.fill();
+      c.fillStyle = 'rgba(255,255,255,.28)';
+      c.beginPath(); c.ellipse(x - r * .3, y - r * .25, r * .3, r * .45, -.4, 0, TAU); c.fill();
+      c.strokeStyle = 'rgba(60,40,30,.7)'; c.lineWidth = Math.max(1, S.u);
+      c.beginPath(); c.moveTo(x - r * .3, y + r * .95); c.lineTo(x - r * .18, y + r * 1.5);
+      c.moveTo(x + r * .3, y + r * .95); c.lineTo(x + r * .18, y + r * 1.5); c.stroke();
+      c.fillStyle = '#8a5a3a'; c.fillRect(x - r * .24, y + r * 1.5, r * .48, r * .3); },
+    cup(c, S, p) { const { W, H } = S, s = p[3] * H, x = p[1] * W, y = p[2] * H;
+      c.fillStyle = 'rgba(90,60,40,.14)'; c.beginPath(); c.ellipse(x, y + s * .05, s * .95, s * .16, 0, 0, TAU); c.fill();
+      c.fillStyle = p[4];
+      c.beginPath(); c.moveTo(x - s * .6, y - s); c.lineTo(x + s * .6, y - s); c.lineTo(x + s * .45, y); c.lineTo(x - s * .45, y); c.closePath(); c.fill();
+      c.strokeStyle = p[4]; c.lineWidth = Math.max(1.5, s * .16);
+      c.beginPath(); c.arc(x + s * .72, y - s * .55, s * .3, -Math.PI * .4, Math.PI * .45); c.stroke();
+      c.fillStyle = 'rgba(255,255,255,.5)'; c.beginPath(); c.ellipse(x, y - s, s * .6, s * .14, 0, 0, TAU); c.fill();
+      c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = Math.max(1, s * .08); c.lineCap = 'round';
+      for (let i = -1; i <= 1; i++) {
+        c.globalAlpha = .55 - Math.abs(i) * .14; c.beginPath();
+        for (let k = 0; k <= 8; k++) { const t = k / 8, yy = y - s * (1.15 + t * 1.1), xx = x + i * s * .3 + Math.sin(S.t * 1.6 + i + t * 5) * s * .16 * t; k ? c.lineTo(xx, yy) : c.moveTo(xx, yy); }
+        c.stroke();
+      }
+      c.globalAlpha = 1; c.lineCap = 'butt'; }
   };
   const BACK = new Set(['stripe', 'search', 'rings', 'waltz', 'earth']);
 
@@ -1208,7 +1265,7 @@
     const th = C.theme, acc = (C.set.tracks[C.i].s.acc), n = th === 'edgerunners' ? 14 : 22;
     for (let i = 0; i < n; i++) {
       const a = R() * TAU, v = 60 + R() * 220;
-      B.ps.push({ k: th, x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - (th === 'steampunk' ? 60 : 30), r: 3 + R() * 6, life: 1, col: acc, a: R() * TAU, w: 120 + R() * 220 });
+      B.ps.push({ k: th, x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - (th === 'apartamento' ? 110 : 30), r: 3 + R() * 6, life: 1, col: acc, a: R() * TAU, w: 120 + R() * 220 });
     }
     if (!B.on) { B.on = true; B.last = performance.now(); requestAnimationFrame(bf); }
   }
@@ -1217,7 +1274,7 @@
     B.ps = B.ps.filter(p => (p.life -= dt * (p.k === 'edgerunners' ? 3.2 : 1.1)) > 0);
     B.ps.forEach(p => {
       c.save(); c.globalAlpha = Math.max(0, p.life); p.x += p.vx * dt; p.y += p.vy * dt; p.a += dt * 4;
-      if (p.k === 'steampunk') { p.vy += 200 * dt; p.vx *= .985; c.translate(p.x, p.y); c.rotate(p.a); gearPath(c, p.r, 6); c.fillStyle = p.col; c.fill(); }
+      if (p.k === 'apartamento') { p.vy += 70 * dt; p.vx *= .99; p.x += Math.sin(p.a * .8) * 26 * dt; c.translate(p.x, p.y); c.rotate(Math.sin(p.a) * .5); c.fillStyle = p.col; c.beginPath(); c.moveTo(0, -p.r); c.lineTo(p.r * .8, 0); c.lineTo(0, p.r); c.lineTo(-p.r * .8, 0); c.closePath(); c.fill(); }
       else if (p.k === 'phoebe' || p.k === 'punisher') { p.vy -= 70 * dt; p.vx *= .97; c.fillStyle = p.col; c.shadowColor = p.col; c.shadowBlur = 14; c.beginPath(); c.arc(p.x, p.y, p.r * .6, 0, TAU); c.fill(); }
       else if (p.k === 'olivia') { p.vy -= 90 * dt; p.vx *= .97; c.translate(p.x, p.y); c.rotate(Math.sin(p.a) * .4); const s = p.r * 1.1; c.fillStyle = p.col; c.beginPath(); c.moveTo(0, s * .35); c.bezierCurveTo(-s * 1.2, -s * .5, -s * .4, -s * 1.2, 0, -s * .4); c.bezierCurveTo(s * .4, -s * 1.2, s * 1.2, -s * .5, 0, s * .35); c.fill(); }
       else { c.fillStyle = [p.col, '#ff2e88', '#00e5ff'][(p.r | 0) % 3]; c.fillRect(p.x, p.y, p.w * .35, p.r * .8); }

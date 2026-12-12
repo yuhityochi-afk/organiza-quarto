@@ -2197,11 +2197,11 @@ function bindStatic() {
 }
 
 /* ==========================================================
-   Temas visuais (steampunk / phoebe / olivia / edgerunners)
+   Temas visuais (apartamento / phoebe / olivia / edgerunners)
    ========================================================== */
 const THEME_KEY = 'organiza-quarto:tema';
 const THEME_NAMES = {
-  steampunk: 'Steampunk',
+  apartamento: 'Cícero · Canções de Apartamento',
   phoebe: 'Phoebe Bridgers · Lost Weekend',
   punisher: 'Phoebe Bridgers · Punisher',
   olivia: 'Olivia Rodrigo',
@@ -2224,6 +2224,11 @@ function getSavedTheme() {
     if (t === 'cyberpunk') {
       localStorage.setItem(THEME_KEY, 'edgerunners');
       return 'edgerunners';
+    }
+    // migração: Steampunk saiu do projeto, virou o tema Apartamento (Cícero)
+    if (t === 'steampunk') {
+      localStorage.setItem(THEME_KEY, 'apartamento');
+      return 'apartamento';
     }
     return t;
   } catch (e) { return ''; }

@@ -51,11 +51,11 @@ PLANTA INTERATIVA (aba Espaços & sugestões)
 
 
 FONTES TEMÁTICAS (uma cara diferente para cada tema)
-  Cada tema do app (Steampunk, Phoebe, Olivia, Edgerunners, Punisher) tem
+  Cada tema do app (Apartamento, Phoebe, Olivia, Edgerunners, Punisher) tem
   as suas próprias fontes de títulos, textos e botões — e elas já vêm
   DENTRO DO PROJETO (pasta fonts\ + fontes.css): não é preciso instalar nada.
   Resumo:
-      Steampunk:   Cinzel · EB Garamond · IBM Plex Mono
+      Apartamento: Cormorant Garamond · EB Garamond · Poppins
       Phoebe:      Cormorant Garamond · Nunito · Quicksand
       Olivia:      Poppins · Inter
       Edgerunners: Chakra Petch · Rajdhani · Share Tech Mono

@@ -4,62 +4,62 @@
    Cada tema sobrescreve as variáveis de style.css.
    ========================================================== */
 
-/* ---------------- 1. STEAMPUNK — latão, couro, tipos serifados ---------------- */
-html[data-theme="steampunk"] {
-  --bg: #1a140e;
-  --panel: #221a12;
-  --card: #2a2015;
-  --input-bg: #1e1710;
+/* ---------------- 1. APARTAMENTO — Cícero · Canções de Apartamento (2011)
+   Quarto iluminado de manhã: papel creme, sol na parede, tipos Garamond
+   e a terra cor do tijolo do Rio. Álbum gravado inteiro no apartamento
+   dele — por isso luz de janela, planta, pipa e balão no lugar do vapor. */
+html[data-theme="apartamento"] {
+  --bg: #f4ecdd;
+  --panel: #faf4e8;
+  --card: #fffbf2;
+  --input-bg: #fffdf7;
 
-  --ink: #f3e3c8;
-  --muted: #b39a72;
-  --dim: #8a7554;
+  --ink: #2c251d;
+  --muted: #6b5d4d;
+  --dim: #978872;
 
-  --line: rgba(205, 160, 90, .32);
-  --line-soft: rgba(205, 160, 90, .16);
+  --line: rgba(122, 96, 64, .28);
+  --line-soft: rgba(122, 96, 64, .13);
 
-  --green: #9fd6a0;
-  --amber: #f0b45c;
-  --violet: #d8a2c0;
-  --rose: #e87f6a;
-  --tint-green: rgba(159, 214, 160, .12);
-  --tint-amber: rgba(240, 180, 92, .14);
-  --tint-violet: rgba(216, 162, 192, .12);
+  --green: #6f9463;
+  --amber: #d98e2e;
+  --violet: #9b7fc0;
+  --rose: #c96a55;
+  --tint-green: rgba(111, 148, 99, .14);
+  --tint-amber: rgba(217, 142, 46, .16);
+  --tint-violet: rgba(155, 127, 192, .14);
 
-  --accent: #e8b872;
-  --accent-2: #cfa45e;
+  --accent: #bf5b31;
+  --accent-2: #8a6d3b;
 
   --font-body: "EB Garamond", Georgia, "Times New Roman", serif;
-  --font-ui: "IBM Plex Mono", Consolas, monospace;
-  --font-display: "Cinzel", Georgia, serif;
+  --font-ui: "Poppins", "Segoe UI", sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
 
-  --track: #3a2d1d;
-  --btn-line: rgba(232, 184, 114, .5);
-  --btn-hover: rgba(232, 184, 114, .12);
-  --btn-fill: #e8b872;
-  --btn-ink: #1a140e;
-  --badge-bg: rgba(26, 20, 14, .8);
-  --backdrop: rgba(16, 11, 6, .85);
-  --switch-track: #4a3a24;
-  --switch-knob: #f3e3c8;
-  --radius: 2px;
-  --shadow: 0 14px 34px -18px rgba(0, 0, 0, .85);
-  --glow: 0 0 0 1px rgba(232, 184, 114, .55), 0 8px 26px -12px rgba(232, 184, 114, .5);
+  --track: #e3d8c4;
+  --btn-line: rgba(191, 91, 49, .45);
+  --btn-hover: rgba(191, 91, 49, .1);
+  --btn-fill: #bf5b31;
+  --btn-ink: #fff8ee;
+  --badge-bg: rgba(44, 37, 29, .88);
+  --backdrop: rgba(52, 42, 30, .78);
+  --switch-track: #ddd0b8;
+  --switch-knob: #fffbf2;
+  --radius: 6px;
+  --shadow: 0 14px 34px -18px rgba(70, 50, 30, .55);
+  --glow: 0 0 0 1px rgba(191, 91, 49, .4), 0 8px 26px -12px rgba(191, 91, 49, .35);
 }
-html[data-theme="steampunk"] .brand-mark {
-  border-radius: 50%;
-  background: radial-gradient(circle at 32% 30%, #f0d9a8, #c89a52 62%, #8a6430);
-  color: #1a140e; border-color: #e8b872;
+html[data-theme="apartamento"] .brand-mark {
+  border-radius: 6px;
+  background: linear-gradient(160deg, #e8a06a, #bf5b31 70%);
+  color: #fff6ea; border-color: #bf5b31;
 }
-html[data-theme="steampunk"] .btn,
-html[data-theme="steampunk"] .chip,
-html[data-theme="steampunk"] .tag { text-transform: uppercase; }
-html[data-theme="steampunk"] body::before {
+html[data-theme="apartamento"] body::before {
   content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 999;
-  background: radial-gradient(120% 90% at 50% 0%, transparent 55%, rgba(0, 0, 0, .42) 100%);
+  background: radial-gradient(120% 90% at 50% 0%, transparent 62%, rgba(120, 84, 40, .18) 100%);
 }
-html[data-theme="steampunk"] .marquee-inner span {
-  letter-spacing: .4em; color: var(--accent);
+html[data-theme="apartamento"] .marquee-inner span {
+  letter-spacing: .28em; color: var(--accent);
 }
 
 /* ---------------- 2. PHOEBE BRIDGERS — "Lost Weekend" (2026)
@@ -463,14 +463,14 @@ html[data-theme="punisher"] .brand-mark { border-radius: 50%; }
 .tp-txt { height: 5px; margin: 0 4px 5px; }
 .tp-txt.short { width: 55%; }
 
-/* prévia steampunk */
-.tp-steampunk { background: linear-gradient(160deg, #241a10, #17110b); color: #e8b872; }
-.tp-steampunk .tp-card { background: #2a2015; border-color: rgba(205,160,90,.35); }
-.tp-steampunk .tp-card:nth-child(1) .tp-bg { background: linear-gradient(150deg, #6b4a22, #241a10); }
-.tp-steampunk .tp-card:nth-child(2) .tp-bg { background: linear-gradient(150deg, #3d4f3a, #1a1f16); }
-.tp-steampunk .tp-card:nth-child(3) .tp-bg { background: linear-gradient(150deg, #5b3a30, #20140f); }
-.tp-steampunk .tp-txt { background: #e8b872; opacity: .75; }
-.tp-steampunk .tp-tag { background: #cfa45e; }
+/* prévia apartamento — luz de janela creme, terracota e verde de planta */
+.tp-apartamento { background: linear-gradient(160deg, #fbf4e6, #efe2cb); color: #bf5b31; }
+.tp-apartamento .tp-card { background: #fffbf2; border-color: rgba(191,91,49,.3); }
+.tp-apartamento .tp-card:nth-child(1) .tp-bg { background: linear-gradient(150deg, #ffd9a0, #e8a06a); }
+.tp-apartamento .tp-card:nth-child(2) .tp-bg { background: linear-gradient(150deg, #cfe0c0, #6f9463); }
+.tp-apartamento .tp-card:nth-child(3) .tp-bg { background: linear-gradient(150deg, #f3c9bd, #c96a55); }
+.tp-apartamento .tp-txt { background: #bf5b31; opacity: .7; }
+.tp-apartamento .tp-tag { background: #8a6d3b; }
 
 /* prévia phoebe */
 /* prévia phoebe — Lost Weekend: preto com faixa de luz teal */

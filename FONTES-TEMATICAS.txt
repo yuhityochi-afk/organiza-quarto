@@ -18,16 +18,21 @@ ONDE ESTÃO NO PROJETO
   uso:        cada tema usa as fontes via variáveis --font-body,
               --font-ui e --font-display no temas.css.
 --------------------------------------------------------------------
-1. TEMA STEAMPUNK (latão, couro, tipos vitorianos)
+1. TEMA APARTAMENTO (Cícero · Canções de Apartamento, 2011)
 --------------------------------------------------------------------
-  Fonte de títulos (display):  Cinzel
-    https://fonts.google.com/specimen/Cinzel
+  Quarto iluminado de manhã: papel creme, sol na parede, tipos
+  Garamond e a terra cor de tijolo do Rio. (O tema Steampunk saiu
+  do projeto — Cinzel e IBM Plex Mono seguem em fonts\, sem tema
+  que use.)
+
+  Fonte de títulos (display):  Cormorant Garamond
+    https://fonts.google.com/specimen/Cormorant+Garamond
 
   Fonte de textos (corpo):     EB Garamond
     https://fonts.google.com/specimen/EB+Garamond
 
-  Fonte de interface (botões): IBM Plex Mono
-    https://fonts.google.com/specimen/IBM+Plex+Mono
+  Fonte de interface (botões): Poppins
+    https://fonts.google.com/specimen/Poppins
 
 --------------------------------------------------------------------
 2. TEMA PHOEBE (etéreo, suave, brilho verde/roxo)
@@ -82,7 +87,7 @@ copiados na pasta fonts/ para o app funcionar offline.
 --------------------------------------------------------------------
 RESUMO RÁPIDO (11 famílias / 15 arquivos)
 --------------------------------------------------------------------
-  Steampunk:   Cinzel · EB Garamond · IBM Plex Mono
+  Apartamento:  Cormorant Garamond · EB Garamond · Poppins
   Phoebe:      Cormorant Garamond · Nunito · Quicksand
   Olivia:      Poppins · Inter
   Edgerunners: Chakra Petch · Rajdhani · Share Tech Mono

@@ -14,6 +14,8 @@
     var t = localStorage.getItem('organiza-quarto:tema');
     // migração: o tema "cyberpunk" voltou, agora como Edgerunners
     if (t === 'cyberpunk') { t = 'edgerunners'; localStorage.setItem('organiza-quarto:tema', t); }
+    // migração: Steampunk saiu do projeto, virou o tema Apartamento (Cícero)
+    if (t === 'steampunk') { t = 'apartamento'; localStorage.setItem('organiza-quarto:tema', t); }
     if (t && t !== 'padrao') document.documentElement.setAttribute('data-theme', t);
   } catch (e) {}
 </script>
@@ -321,10 +323,10 @@
 
     <div id="themeMain">
     <div class="theme-grid">
-      <button class="theme-card" data-action="theme-pick" data-theme="steampunk">
+      <button class="theme-card" data-action="theme-pick" data-theme="apartamento">
         <span class="theme-check">Atual</span>
-        <span class="theme-preview tp-steampunk">
-          <span class="tp-top"><span class="tp-dot"></span>Latão &amp; couro<span class="tp-line"></span></span>
+        <span class="theme-preview tp-apartamento">
+          <span class="tp-top"><span class="tp-dot"></span>Canções de Apartamento<span class="tp-line"></span></span>
           <span class="tp-cards">
             <span class="tp-card"><span class="tp-bg" style="position:absolute;inset:0"></span><span class="tp-tag"></span></span>
             <span class="tp-card"><span class="tp-bg" style="position:absolute;inset:0"></span><span class="tp-tag"></span></span>
@@ -332,9 +334,9 @@
           </span>
         </span>
         <span class="theme-info">
-          <b>Steampunk</b>
-          <span>Latão envelhecido, couro e tipos serifados — visual de oficina vitoriana.</span>
-          <span class="theme-cenas">5 cenas: oficina, dirigível, estação, fábrica e observatório</span>
+          <b>Cícero · Canções de Apartamento</b>
+          <span>Inspirado no álbum de estreia do Cícero (2011), gravado inteiro no apartamento dele: luz de janela, papel creme e cor de tijolo do Rio.</span>
+          <span class="theme-cenas">10 cenas: uma para cada faixa do álbum</span>
         </span>
       </button>
 
