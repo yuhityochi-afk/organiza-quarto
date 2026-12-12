@@ -26,7 +26,7 @@
 
   const SETS = {
     apartamento: {
-      label: 'Cícero · Canções de Apartamento (2011) · dez cenas de quarto e luz', num: true, kind: 'faixa', music: false,
+      label: 'Cícero · Canções de Apartamento (2011) · dez cenas de quarto e luz', num: true, kind: 'faixa',
       tracks: [
         T('Lado A', 'Tempo de Pipa', 'Faixa 1 · 3:42', 'Pipa subindo sobre os telhados',
           'Uma pipa vermelha sobe num céu azul de tarde, com nuvens passando por cima dos telhados do bairro.',
