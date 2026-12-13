@@ -623,8 +623,45 @@ function healthHTML(it) {
       </div>
       <div class="cond-row">${chips}</div>
       <div class="hp-repair">${fix}</div>
+      ${comprarNovoHTML(it)}
       <input class="input" data-field="condNote" value="${esc(it.condNote || '')}" placeholder="O que está danificado? ex.: zíper quebrado, trinca na tampa">
     </div>`;
+}
+
+/* ---------- comprar novo: envia o item para os desejos do Controle de gastos ---------- */
+const FILA_DESEJOS = 'yuhityochi:desejos-pendentes';
+const lerJSON = (k, padrao) => { try { return JSON.parse(localStorage.getItem(k)) || padrao; } catch (e) { return padrao; } };
+const danificado = it => itemHp(it) < 100 || it.cond === 'precisa' || it.cond === 'perdido';
+function jaPedido(it) {
+  const desejos = lerJSON('listaDesejosDespesas_v1', {}).desejos || [];
+  return lerJSON(FILA_DESEJOS, []).concat(desejos).some(d => d.origemQuarto === it.id && !d.comprado);
+}
+function comprarNovoHTML(it) {
+  if (!danificado(it)) return '';
+  return jaPedido(it)
+    ? '<div class="hp-repair"><span class="muted sm">✓ Já pedido para a lista de desejos.</span></div>'
+    : '<div class="hp-repair"><button type="button" class="btn primary sm" data-action="buy-new">🛒 Comprar novo</button></div>';
+}
+function comprarNovo(it) {
+  if (jaPedido(it)) return;
+  const sp = state.spaces.find(s => s.id === it.spaceId);
+  const local = sp ? sp.name : it.sugLocal;
+  const obs = [
+    it.description,
+    it.condNote && 'Dano: ' + it.condNote,
+    'Estado: ' + (COND[it.cond] || COND.bom).label + ' (vida ' + itemHp(it) + '/100)',
+    'Categoria: ' + (it.category === 'decoracao' ? 'Exposição' : 'Utilidade'),
+    local && 'Local: ' + local,
+    'Enviado pelo Organiza Quarto'
+  ].filter(Boolean).join(' · ');
+  const fila = lerJSON(FILA_DESEJOS, []);
+  fila.push({ origemQuarto: it.id, nome: it.name, valor: 0,
+    prioridade: it.cond === 'perdido' || itemHp(it) < 30 ? 'Alta' : 'Média',
+    alvo: '', loja: '', obs, comprado: false });
+  try { localStorage.setItem(FILA_DESEJOS, JSON.stringify(fila)); }
+  catch (e) { toast('❌ Não consegui enviar (memória cheia).', 'erro'); return; }
+  renderAll();
+  toast('🛒 Pedido feito. Abra o Controle de gastos para ver na lista de desejos.');
 }
 
 /* atualiza a barra de vida sem refazer a aba (não derruba o arrasto do slider) */
@@ -2459,6 +2496,12 @@ document.addEventListener('click', e => {
     case 'set-cond': {
       const it = getSelected();
       if (it && COND[el.dataset.cond]) setCond(it, el.dataset.cond);
+      break;
+    }
+
+    case 'buy-new': {
+      const it = getSelected();
+      if (it) comprarNovo(it);
       break;
     }
 
